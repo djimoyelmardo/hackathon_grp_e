@@ -159,6 +159,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .cm .flot{top:calc(100% + 4px);left:0;width:max-content;max-width:280px;padding:7px}
 .cm label{display:flex;gap:8px;align-items:center;padding:5px 7px;border-radius:6px;cursor:pointer}
 .cm label:hover{background:var(--zebre)}
+.cm .styles{display:flex;align-items:center;gap:2px;padding-left:29px;font-size:12.5px}.cm .styles span{color:var(--mute);margin-right:3px}.cm .styles label{gap:5px;padding:4px 5px}
 .cm input{accent-color:var(--perte);margin:0}
 .legende{left:10px;bottom:28px;padding:9px 11px;max-width:250px;max-height:calc(100% - 150px);overflow:auto}
 .legende:empty{display:none}
@@ -329,8 +330,8 @@ dl div.fort dd{color:var(--perte)}
       <div class="choix" id="choix">
         <div class="cm"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Fond de carte</button>
           <div class="flot" id="menuF" hidden>
-            <label><input type="radio" name="fond" value="plan" checked>Plan IGN</label>
-            <label><input type="radio" name="fond" value="ortho">Photographie aérienne</label>
+            <label><input type="radio" name="fond" value="ortho" checked>Photographies aériennes</label>
+            <label><input type="radio" name="fond" value="plan">Plan IGN</label>
             <label><input type="radio" name="fond" value="aucun">Aucun</label>
           </div></div>
         <div class="cm"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8.5 12 14l10-5.5zM2 13l10 5.5L22 13M2 17.2l10 5.3 10-5.3"/></svg>Couches<span class="nb" id="nbC">1</span></button>
@@ -340,7 +341,10 @@ dl div.fort dd{color:var(--perte)}
             <label><input type="checkbox" value="evol">Variation 2019-2022 (carreaux)</label>
             <label><input type="checkbox" value="evolc">Variation 2019-2022 (communes)</label>
             <label><input type="checkbox" value="chg">Changements 2019-2022</label>
-            <label><input type="checkbox" value="scen" checked>Bilan 2031 (zones AU)</label>
+            <label><input type="checkbox" value="scen" checked>Scénarios 2031 (zones AU)</label>
+            <div class="styles" id="styles" role="radiogroup" aria-label="Style des scénarios"><span>Style</span>
+              <label><input type="radio" name="style" value="evo" checked>Évolution</label>
+              <label><input type="radio" name="style" value="gp">Gain et perte</label></div>
           </div></div>
       </div>
       <div class="flot legende" id="legende"></div>
@@ -417,7 +421,7 @@ dl div.fort dd{color:var(--perte)}
   </section>
 
   <footer class="pied">
-    <div><b>© 2026 Groupe E, Hackathon Géodatalab</b> · Données © IGN (OCS GE, BD TOPO), © ADEME (ALDO), zonage des PLU : Géoportail de l'urbanisme · Fonds de carte © IGN Géoplateforme · Cartographie MapLibre GL JS · Réalisé avec l'assistance de l'IA Claude (Anthropic) · <button type="button" class="lien" id="creditsB">Crédits et droits</button> · <a class="lien" href="https://github.com/djimoyelmardo/hackathon_grp_e" target="_blank" rel="noopener">Code source sur GitHub</a></div>
+    <div><b>© 2026 Groupe E, Hackathon Géodatalab</b> · Données © IGN (OCS GE, BD TOPO), © ADEME (ALDO), zonage des PLU : Géoportail de l'urbanisme · Fonds de carte © IGN Géoplateforme · Cartographie <a class="lien" href="https://maplibre.org/" target="_blank" rel="noopener">© MapLibre</a> (MapLibre GL JS) · Réalisé avec l'assistance de l'IA Claude (Anthropic) · <button type="button" class="lien" id="creditsB">Crédits et droits</button> · <a class="lien" href="https://github.com/djimoyelmardo/hackathon_grp_e" target="_blank" rel="noopener">Code source sur GitHub</a></div>
     <div>Calculs en Lambert-93, diffusion en WGS84. Travail réalisé par le groupe E lors du hackathon Géodatalab 2026 : ce n'est pas une publication de l'AUAT ni du Sicoval. Les logos restent la propriété de leurs titulaires.</div>
   </footer>
 </div>
@@ -434,7 +438,7 @@ dl div.fort dd{color:var(--perte)}
     <tr><td>Table de correspondance OCS GE → postes ALDO</td><td>Projet CartoMUSE (Andrianjara et al., 2025)</td><td>© auteurs du projet CartoMUSE</td></tr>
     <tr><td>Zonage des PLU</td><td>Géoportail de l'urbanisme (communes du Sicoval)</td><td>Extraction d'octobre 2026 fournie pour le défi</td></tr>
     <tr><td>Intelligence artificielle : assistance à l'écriture des scripts, de l'application et des textes</td><td>Claude (Anthropic)</td><td>Outil d'assistance ; la méthode, les choix et la responsabilité des résultats sont ceux du groupe E</td></tr>
-    <tr><td>Bibliothèque cartographique MapLibre GL JS 4.7.1</td><td>Contributeurs MapLibre</td><td>Licence BSD 3-Clause</td></tr>
+    <tr><td>Bibliothèque cartographique MapLibre GL JS 4.7.1</td><td>MapLibre</td><td>© contributeurs MapLibre, licence BSD 3-Clause</td></tr>
     <tr><td>Logos AUAT, Sicoval, Géodatalab</td><td>Leurs titulaires</td><td>Marques de leurs propriétaires, reproduites dans le seul cadre du hackathon</td></tr>
   </tbody></table>
 </div></div>
@@ -455,7 +459,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const dec = v => Math.abs(v) < 0.5 ? '0' : sg(v);
 const cls = v => v < -0.5 ? 'neg' : v > 0.5 ? 'pos' : '';
 const ST = {ouverte: 'ouverte', fermee_selon_reglement: "fermée (règlement)", a_verifier: 'à vérifier', variante_U_servitude_projet: 'zone U « AU » (variante)'};
-const S = {taux: 70, per: 'auc', coms: new Set(), vue: 'pres-contexte', sous: 'stocks', couches: new Set(['scen']), fond: 'plan', sel: null, app: 'clair'};
+const S = {taux: 70, per: 'auc', coms: new Set(), vue: 'pres-contexte', sous: 'stocks', couches: new Set(['scen']), fond: 'ortho', style: 'evo', sel: null, app: 'clair'};
 const DASH = ['stocks', 'evolution', 'synthese'];   /* tableaux de bord en pleine largeur */
 const VUES = ['pres-contexte', 'pres-methode', 'pres-resultats', 'carte', ...DASH];
 const cote = () => S.vue === 'pres-resultats';        /* carte et tableau de bord côte à côte */
@@ -498,7 +502,11 @@ const C_STOCK = [[30, '#ffffd4'], [46, '#fed98e'], [55, '#fe9929'], [68, '#d95f0
 const C_DENS = [[46, '#ffffd4'], [48, '#fed98e'], [50, '#fe9929'], [54, '#d95f0e'], [Infinity, '#993404']];
 const C_EVOLC = [[-100, '#7f3b08'], [-50, '#b35806'], [-20, '#f1a340'], [-5, '#fbe3c4'], [5, '#ededed'], [Infinity, '#92c5de']];
 const C_EVOL = [[-20, '#7f3b08'], [-5, '#b35806'], [-1, '#f1a340'], [1, '#ededed'], [5, '#92c5de'], [Infinity, '#2166ac']];
-const C_BILAN = [[-100, '#5c2a05'], [-50, '#a34a0b'], [-20, '#d9731a'], [-5, '#f6b26b'], [5, '#e6e3df'], [20, '#92c5de'], [Infinity, '#2166ac']];
+/* styles des scénarios : classes et couleurs des styles QGIS scenario_*_delta_tC.qml (Évolution) et scenario_*_gain_perte.qml ; sous 0,05 tC (affiché 0), pas de changement */
+const STYLES = {
+  evo: {t: 'Évolution du stock', c: [[-300, '#b2182b'], [-100, '#d6604d'], [-25, '#f4a582'], [-0.05, '#fddbc7'], [0.05, '#d9d9d9'], [25, '#d9f0d3'], [100, '#a6dba0'], [Infinity, '#1b7837']],
+    l: ['perte de plus de 300', 'perte de 100 à 300', 'perte de 25 à 100', 'perte de moins de 25', 'pas de changement', 'gain de moins de 25', 'gain de 25 à 100', 'gain de plus de 100']},
+  gp: {t: 'Gain et perte', c: [[-0.05, '#d7191c'], [0.05, '#d9d9d9'], [Infinity, '#1a9641']], l: ['perte de carbone', 'pas de changement', 'gain de carbone']}};
 const EFFETS = {artificialisation: ['#b35806', 'Artificialisation'], evolution_artificiel: ['#e08214', "Évolution au sein de l'artificialisé"], autre_changement: ['#8073ac', 'Autre changement agricole ou naturel'], renaturation: ['#2166ac', 'Renaturation']};
 const classe = (v, t) => t.find(([s]) => v < s)[1];
 const stepExpr = (get, t) => { const e = ['step', get, t[0][1]]; for (let i = 0; i < t.length - 1; i++) e.push(t[i][0], t[i + 1][1]); return e; };
@@ -519,13 +527,13 @@ function creerCarte() {
   if (typeof maplibregl === 'undefined') { $('#map').innerHTML = '<p style="padding:20px">La bibliothèque MapLibre n\'a pas pu être chargée (dossier lib/).</p>'; map = false; return; }
   map = new maplibregl.Map({
     container: 'map', bounds: D.emprise, fitBoundsOptions: {padding: marges(false)}, maxZoom: 18,
-    attributionControl: {compact: true, customAttribution: 'Données © IGN, © ADEME (ALDO) · traitements © 2026 Groupe E, Hackathon Géodatalab'},
+    attributionControl: {compact: true, customAttribution: 'Données © IGN, © ADEME · © 2026 Groupe E · <a href="https://maplibre.org/" target="_blank" rel="noopener">© MapLibre</a>'},
     style: {version: 8, sources: {
       plan: {type: 'raster', tiles: [WMTS('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png')], tileSize: 256, maxzoom: 19, attribution: '© IGN Géoplateforme'},
       ortho: {type: 'raster', tiles: [WMTS('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg')], tileSize: 256, maxzoom: 19, attribution: '© IGN Géoplateforme'}},
       layers: [{id: 'fond', type: 'background', paint: {'background-color': '#f3efe9'}},
-        {id: 'plan', type: 'raster', source: 'plan', paint: {'raster-saturation': -0.7, 'raster-opacity': 0.85}},
-        {id: 'ortho', type: 'raster', source: 'ortho', layout: {visibility: 'none'}}]}
+        {id: 'plan', type: 'raster', source: 'plan', layout: {visibility: 'none'}, paint: {'raster-saturation': -0.7, 'raster-opacity': 0.85}},
+        {id: 'ortho', type: 'raster', source: 'ortho'}]}
   });
   map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-left');
   map.addControl(new maplibregl.ScaleControl({unit: 'metric'}), 'bottom-right');
@@ -582,9 +590,9 @@ function peindreCarte() {
   vis('zon-fill', true); vis('zon-cer', on('scen'));
   vis('plan', S.fond === 'plan'); vis('ortho', S.fond === 'ortho');
   const k = exprBilan();
-  map.setPaintProperty('zon-fill', 'fill-color', on('scen') ? stepExpr(k, C_BILAN) : '#ffffff');
+  map.setPaintProperty('zon-fill', 'fill-color', on('scen') ? stepExpr(k, STYLES[S.style].c) : '#ffffff');
   map.setPaintProperty('zon-fill', 'fill-opacity', on('scen') ? 0.9 : 0.01);
-  map.setPaintProperty('zon-cer', 'circle-color', stepExpr(k, C_BILAN));
+  map.setPaintProperty('zon-cer', 'circle-color', stepExpr(k, STYLES[S.style].c));
   const r = ['+', 3, ['*', 20 / Math.sqrt(VMAX), ['sqrt', ['abs', k]]]];
   map.setPaintProperty('zon-cer', 'circle-radius', ['interpolate', ['linear'], ['zoom'], 9, ['*', 0.8, r], 12, ['*', 1.3, r]]);
   const fz = S.coms.size ? ['all', perFiltre(), ['in', ['get', 'insee'], ['literal', [...S.coms]]]] : perFiltre();
@@ -592,14 +600,15 @@ function peindreCarte() {
   map.setFilter('zon-cer', ['all', fz, ['>=', ['abs', k], 0.5]]);
   map.setFilter('zon-sel', ['==', ['get', 'id'], S.sel?.t === 'z' ? S.sel.id : '']);
   map.setFilter('com-sel', ['in', ['get', 'insee'], ['literal', [...S.coms, ...(S.sel?.t === 'c' ? [S.sel.id] : [])]]]);
-  const sombre = S.app === 'sombre', trait = sombre ? '#ece6de' : S.app === 'bleu' ? '#1f3864' : S.app === 'gris' ? '#2b2f35' : '#3a2617';
+  const sombre = S.app === 'sombre', photo = S.fond === 'ortho', trait = photo ? '#ffffff' : sombre ? '#ece6de' : S.app === 'bleu' ? '#1f3864' : S.app === 'gris' ? '#2b2f35' : '#3a2617';
   map.setPaintProperty('fond', 'background-color', {clair: '#f3efe9', gris: '#eceef0', bleu: '#e9eff6', sombre: '#1b1d20'}[S.app]);
   map.setPaintProperty('plan', 'raster-saturation', sombre ? -1 : -0.7);
   map.setPaintProperty('plan', 'raster-brightness-min', sombre ? 0.86 : 0);
   map.setPaintProperty('plan', 'raster-brightness-max', sombre ? 0.08 : 1);
   for (const l of ['com-line', 'com-sel', 'cont']) map.setPaintProperty(l, 'line-color', trait);
-  map.setPaintProperty('zon-line', 'line-color', sombre ? '#f2ede7' : '#111');
-  map.setPaintProperty('zon-sel', 'line-color', sombre ? '#ffffff' : '#000');
+  map.setPaintProperty('com-line', 'line-opacity', photo ? 0.8 : 0.55);
+  map.setPaintProperty('zon-line', 'line-color', photo ? '#ffffff' : sombre ? '#f2ede7' : '#111');
+  map.setPaintProperty('zon-sel', 'line-color', photo || sombre ? '#ffffff' : '#000');
   legende();
 }
 function legende() {
@@ -610,7 +619,7 @@ function legende() {
     evol: () => ['Variation 2019-2022 par carreau (tC)', sw(C_EVOL, ['perte de 20 et plus', 'perte de 5 à 20', 'perte de 1 à 5', 'moins de 1', 'gain de 1 à 5', 'gain de 5 et plus'])],
     evolc: () => ['Variation 2019-2022 par commune (tC)', sw(C_EVOLC, ['perte de 100 et plus', 'perte de 50 à 100', 'perte de 20 à 50', 'perte de 5 à 20', 'moins de 5', 'gain de 5 et plus'])],
     chg: () => ['Changements 2019-2022', Object.values(EFFETS).map(([c, l]) => `<div><i style="background:${c}"></i>${l}</div>`).join('')],
-    scen: () => [`Bilan 2031, ${S.taux} % imperméabilisé (tC)`, sw(C_BILAN, ['perte de 100 et plus', 'perte de 50 à 100', 'perte de 20 à 50', 'perte de 5 à 20', 'proche de 0', 'gain de 5 à 20', 'gain de 20 et plus'])]};
+    scen: () => [`${STYLES[S.style].t} 2031, ${S.taux} % imperméabilisé${S.style === 'evo' ? ' (tC)' : ''}`, sw(STYLES[S.style].c, STYLES[S.style].l)]};
   $('#legende').innerHTML = [...S.couches].reverse().map(c => { const [t, h] = L[c](); return `<section><b>${t}</b>${h}</section>`; }).join('');
 }
 function lecture(e) {
@@ -766,11 +775,12 @@ function anneau(parts) {
     el.innerHTML = `<svg width="${W}" height="${H}">${g}</svg>`;
   };
 }
-function cascade(etapes) {
+/* chaque barre part de zéro : gains au-dessus de l'axe, pertes en dessous */
+function barresSignees(etapes) {
   return el => {
     const W = el.clientWidth, H = el.clientHeight; if (W < 60) return;
     const m = {l: 50, r: 10, t: 22, b: 64};
-    let cum = 0; const bars = etapes.map(e => { if (e.total) return {...e, y0: 0, y1: e.v}; const b = {...e, y0: cum, y1: cum + e.v}; cum += e.v; return b; });
+    const bars = etapes.map(e => ({...e, y0: 0, y1: e.v}));
     const lo = Math.min(0, ...bars.map(b => Math.min(b.y0, b.y1))), hi = Math.max(0, ...bars.map(b => Math.max(b.y0, b.y1)));
     const span = (hi - lo) || 1, Y = v => m.t + (H - m.t - m.b) * (hi - v) / span;
     const bw = (W - m.l - m.r) / bars.length, X = i => m.l + i * bw;
@@ -784,7 +794,6 @@ function cascade(etapes) {
       const lignes = [''];
       b.l.split(' ').forEach(w => { const d = lignes.length - 1; if ((lignes[d] + ' ' + w).trim().length > Math.max(10, bw / 7.2) && lignes[d]) lignes.push(w); else lignes[d] = (lignes[d] + ' ' + w).trim(); });
       lignes.slice(0, 3).forEach((t, j) => { g += `<text x="${X(i) + bw / 2}" y="${H - 44 + j * 14}" text-anchor="middle">${esc(t)}</text>`; });
-      if (!b.total && i < bars.length - 1 && !bars[i + 1].total) g += `<line x1="${X(i) + bw * 0.84}" x2="${X(i + 1) + bw * 0.16}" y1="${Y(b.y1)}" y2="${Y(b.y1)}" style="stroke:var(--ink)" stroke-dasharray="2 2" opacity=".5"/>`;
     });
     const pas = niceMax(span / 4) / 2 >= span / 6 ? niceMax(span / 4) / 2 : niceMax(span / 4);
     for (let v = Math.ceil(lo / pas) * pas; v <= hi + 1e-9; v += pas) g = `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grille)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${f0(v)}</text>` + g;
@@ -902,7 +911,7 @@ function evolution() {
   $('#e6v').textContent = `${dec(valE('renaturation'))} tC`;
   $('#e6d').textContent = cs ? 'sols artificialisés redevenus agricoles ou naturels' : `${f1(effet('renaturation').ha)} ha redevenus agricoles ou naturels`;
   $('#g4t').textContent = `D'où vient la variation 2019-2022, ${qui} (tC)`;
-  figure('g4', cascade([...ordre.map(e => ({l: EFFETS[e][1], v: valE(e)})), {l: 'Variation du stock', v: obs, total: true, c: 'var(--fonce)'}]));
+  figure('g4', barresSignees([...ordre.map(e => ({l: EFFETS[e][1], v: valE(e)})), {l: 'Variation du stock', v: obs, total: true, c: 'var(--fonce)'}]));
   barresCom('#g7', [...C].sort((a, b) => Math.abs(b.obs) - Math.abs(a.obs)).slice(0, 14).map(c => [c.insee, c.obs]), sg, w => w < 0 ? 'var(--perte)' : 'var(--gain)');
   const ligne = (nom, x) => `<td>${nom}</td><td>${f0(x.s19)}</td><td>${f0(x.s22)}</td><td class="${cls(x.obs)}">${dec(x.obs)}</td><td class="${cls(x.obs)}">${p2(100 * x.obs / x.s19)}</td><td>${F2.format(x.s22 / x.surf)}</td><td>${f1(x.artif)}</td><td>${dec(x.artificialisation)}</td><td>${dec(x.evolution_artificiel)}</td><td>${dec(x.autre_changement)}</td><td>${dec(x.renaturation)}</td>`;
   $('#tc tbody').innerHTML = [...C].sort((a, b) => a.obs - b.obs).map(x => `<tr data-c="${esc(x.insee)}" ${S.coms.has(x.insee) ? 'style="background:var(--sel)"' : ''}>${ligne(esc(x.nom), x)}</tr>`).join('');
@@ -1005,7 +1014,7 @@ $('#pre').addEventListener('click', e => { const b = e.target.closest('button');
 $('#per').addEventListener('change', e => { S.per = e.target.value; maj(); });
 $('#raz').addEventListener('click', () => { Object.assign(S, {taux: 70, per: 'auc', coms: new Set(), sel: null}); $('#taux').value = 70; $('#per').value = 'auc'; majCom(); info(); if (carteOk) map.fitBounds(D.emprise, {padding: marges(false)}); maj(); });
 /* menus de la carte : ils se referment quand le curseur en sort, ou par un clic ailleurs (écran tactile) */
-function cocher() { document.querySelectorAll('#menuC input').forEach(i => { i.checked = S.couches.has(i.value); }); $('#nbC').textContent = S.couches.size; }
+function cocher() { document.querySelectorAll('#menuC input[type=checkbox]').forEach(i => { i.checked = S.couches.has(i.value); }); $('#nbC').textContent = S.couches.size; }
 function ouvrirChoix(cm) { document.querySelectorAll('#choix .cm').forEach(m => { const o = m === cm; m.querySelector('.flot').hidden = !o; m.querySelector('button').setAttribute('aria-expanded', String(o)); }); }
 document.querySelectorAll('#choix .cm').forEach(m => {
   let t;
@@ -1017,6 +1026,11 @@ document.addEventListener('click', e => { if (!e.target.closest('#choix')) ouvri
 $('#menuF').addEventListener('change', e => { S.fond = e.target.value; peindreCarte(); });
 $('#menuC').addEventListener('change', e => {
   const c = e.target.value;
+  if (e.target.name === 'style') {   /* choisir un style affiche aussi la couche */
+    S.style = c;
+    if (S.couches.has('scen')) peindreCarte(); else $('#menuC input[value=scen]').click();
+    return;
+  }
   if (e.target.checked) S.couches.add(c); else S.couches.delete(c);
   cocher(); peindreCarte();
   if (e.target.checked && cote() && THEME_SOUS[c] !== S.sous) montrer('pres-resultats', THEME_SOUS[c]);   /* la carte règle le tableau de bord */
