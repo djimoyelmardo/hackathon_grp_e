@@ -64,16 +64,8 @@ tr.choisie{background:var(--sel)!important;box-shadow:inset 3px 0 0 var(--perte)
 .schema .cad{fill:var(--zebre);stroke:var(--rule);stroke-width:1.5}
 .schema .calc{fill:var(--brun)}.schema .calc-t{fill:#fff}
 .schema text{font-size:14px;fill:var(--ink)}.schema .t{font-weight:700;font-size:15.5px}.schema .p{font-size:13px;fill:var(--mute)}
-.schema .v{font-weight:700;font-size:21px}.schema .col{font-size:12.5px;font-weight:700;fill:var(--mute)}
+.schema .col{font-size:12.5px;font-weight:700;fill:var(--mute)}
 .schema .fl{stroke:var(--mute);stroke-width:2.2;fill:none;marker-end:url(#pointe)}
-.hect{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:9px 12px;align-items:center;font-size:13.5px}
-.hect .pile{display:flex;height:34px;border-radius:6px;overflow:hidden}
-.hect .pile span{display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
-.hect .res2{font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}.hect .res2 b{font-size:15px}
-.hect .res2 small{display:block;font-size:12px}
-.tuile.lim{flex-direction:row;gap:12px;align-items:center}
-.lim svg{flex:none;width:30px;height:30px;color:var(--terre)}
-.lim b{display:block;font-size:14px}.lim span{font-size:12.5px;color:var(--mute)}
 .plus summary{cursor:pointer;font-weight:600;font-size:13.5px}
 .plus ul{margin-top:8px}
 .ia3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
@@ -110,7 +102,7 @@ tr.choisie{background:var(--sel)!important;box-shadow:inset 3px 0 0 var(--perte)
 .refs td:last-child{font-weight:700}
 .msg{border-left:5px solid var(--a,var(--terre))}
 .msg .n{font-size:clamp(24px,2.1vw,32px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--a,var(--terre))}
-.msg h2{margin-top:4px}
+.msg .n{padding-right:20px}.msg h2{margin-top:4px}
 .msg p{font-size:13.5px!important;color:var(--ink)}
 .aller{align-self:flex-start;margin-top:auto;border:1px solid var(--rule);background:var(--tuile);border-radius:8px;padding:5px 11px;cursor:pointer;font-size:13px;font-weight:600;color:var(--terre)}
 .aller:hover{background:var(--zebre)}
@@ -132,7 +124,7 @@ select{border:1px solid var(--rule);border-radius:8px;padding:5px 8px;background
 .raz{margin-left:auto;border:1px solid var(--rule);background:var(--tuile);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--perte);outline-offset:2px}
 .vue[hidden]{display:none!important}
-.app{margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.app{display:flex;align-items:center;gap:6px;padding:0 6px;font-size:13px;color:var(--mute);font-weight:600}
 .app button{width:24px;height:24px;border-radius:50%;border:2px solid var(--rule);cursor:pointer;padding:0}
 .app button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
 .multi{position:relative}
@@ -144,19 +136,36 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .multi label{display:flex;gap:8px;align-items:center;padding:3px 4px;border-radius:5px;cursor:pointer;font-size:13px}
 .multi label:hover{background:var(--zebre)}
 .multi .act{display:flex;justify-content:space-between;border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}
+/* tableaux de bord : les explications sont derrière le « i » de chaque tuile */
+.sousvue .tuile{position:relative}
+.sousvue .ind .d,.sousvue .ind .cmp,.sousvue .note,.sousvue .msg p{display:none}
+.ind .v small{font-size:.55em;font-weight:600}
+.aide{position:absolute;top:9px;right:9px;width:19px;height:19px;padding:0;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--mute);font:italic 700 12px/1 Georgia,serif;cursor:help}
+.aide:hover,.aide:focus{border-color:currentColor;color:var(--ink);z-index:20}
+.aide:hover::after,.aide:focus::after{content:attr(data-t);position:absolute;top:24px;right:0;width:250px;padding:9px 11px;background:var(--ink);color:var(--tuile);border-radius:8px;font:400 12.5px/1.4 "Segoe UI",Inter,system-ui,sans-serif;text-align:left;white-space:pre-line;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.depot{margin-left:auto;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:8px;color:inherit;text-decoration:none;font-weight:600}
+.depot:hover{background:var(--zebre)}.depot svg{width:17px;height:17px}
 /* carte */
 .carte{position:relative;height:calc(100svh - 236px);min-height:520px;border-radius:var(--r);overflow:hidden;border:1px solid var(--rule);background:var(--carte)}
 #map{position:absolute;inset:0}
 .flot{position:absolute;background:var(--flot);border:1px solid var(--rule);border-radius:10px;box-shadow:0 2px 10px rgba(40,25,10,.12);font-size:13px}
-.couches{top:10px;left:52px;padding:10px 12px;width:230px}
-.couches b{display:block;font-size:12px;color:var(--mute);margin:2px 0 4px;font-weight:600}
-.couches label{display:flex;gap:7px;align-items:center;padding:2px 0;cursor:pointer}
-.couches hr{border:0;border-top:1px solid var(--rule);margin:8px 0}
-.legende{left:10px;bottom:28px;padding:9px 11px;max-width:250px}
+.choix{position:absolute;z-index:6;top:10px;left:52px;display:flex;gap:8px}
+.cm{position:relative}
+.cm>button{display:flex;align-items:center;gap:7px;min-height:34px;padding:5px 11px;background:var(--flot);border:1px solid var(--rule);border-radius:9px;box-shadow:0 2px 10px rgba(40,25,10,.12);font-size:13px;font-weight:600;cursor:pointer}
+.cm>button svg{width:17px;height:17px}
+.cm>button::after{content:"";border:4.5px solid transparent;border-top-color:currentColor;transform:translateY(2px)}
+.cm>button[aria-expanded=true]{background:var(--brun);color:#fff}
+.cm .nb{min-width:18px;padding:0 5px;border-radius:9px;background:var(--perte);color:#fff;font-size:11.5px;line-height:18px;text-align:center}
+.cm .flot{top:calc(100% + 4px);left:0;width:max-content;max-width:280px;padding:7px}
+.cm label{display:flex;gap:8px;align-items:center;padding:5px 7px;border-radius:6px;cursor:pointer}
+.cm label:hover{background:var(--zebre)}
+.cm input{accent-color:var(--perte);margin:0}
+.legende{left:10px;bottom:28px;padding:9px 11px;max-width:250px;max-height:calc(100% - 150px);overflow:auto}
+.legende:empty{display:none}
+.legende section+section{border-top:1px solid var(--rule);margin-top:7px;padding-top:7px}
 .legende b{display:block;margin-bottom:4px;line-height:1.25}
-.legende div{white-space:nowrap;line-height:1.55}
+.legende div{line-height:1.45;padding-left:20px;text-indent:-20px}
 .legende i{display:inline-block;width:14px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.18)}
-.legende small{display:block;white-space:normal;color:var(--mute);margin-top:4px;line-height:1.3}
 .lecture{top:10px;right:10px;padding:7px 10px;max-width:300px}
 .lecture:empty{display:none}
 .info{top:10px;right:10px;bottom:10px;width:min(370px,calc(100% - 20px));padding:14px;overflow:auto}
@@ -172,7 +181,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .ind .ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a,var(--terre)) 16%,var(--tuile));color:var(--a,var(--terre))}
 .ind .ico svg{width:24px;height:24px}
 .ind .v{font-size:clamp(24px,2.2vw,34px);font-weight:700;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ind .t{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ind .t{font-weight:600;font-size:14px;margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ind .d{font-size:12.5px;color:var(--mute)}
 .ind .cmp{font-size:12.5px;color:var(--perte);font-weight:600}
 .intert{grid-column:span 12;margin:4px 2px -2px;font-size:14px;font-weight:700}
@@ -231,7 +240,7 @@ dl div.fort dd{color:var(--perte)}
 @media(max-width:1100px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}.c6{grid-column:span 12}
   .res{grid-template-columns:minmax(0,1fr)}.res .carte{height:58svh;min-height:380px}.panneau{height:auto;overflow:visible}
   .etapes{grid-template-columns:minmax(0,1fr);gap:16px}.etape:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;margin:0 0 0 -7px;border:7px solid transparent;border-top:10px solid var(--mute)}}
-@media(max-width:700px){.panneau .c3{grid-column:span 12}.chiffres,.ia3{grid-template-columns:minmax(0,1fr)}.ia3>div:not(:last-child)::after{right:50%;top:auto;bottom:-24px;margin:0 -8px 0 0;border:8px solid transparent;border-top:12px solid var(--mute)}.bandeau{grid-template-columns:minmax(0,1fr)}.bandeau .droite,.bandeau .orga{display:none}.c3{grid-column:span 12}.couches{left:10px;top:auto;bottom:28px;width:200px}.legende{display:none}.carte{height:70svh}.info{top:auto;height:55%}}
+@media(max-width:700px){.panneau .c3{grid-column:span 12}.chiffres,.ia3{grid-template-columns:minmax(0,1fr)}.ia3>div:not(:last-child)::after{right:50%;top:auto;bottom:-24px;margin:0 -8px 0 0;border:8px solid transparent;border-top:12px solid var(--mute)}.bandeau{grid-template-columns:minmax(0,1fr)}.bandeau .droite,.bandeau .orga{display:none}.c3{grid-column:span 12}.choix{left:48px;gap:5px}.cm{position:static}.cm>button{padding:5px 8px}.legende{max-width:190px;max-height:38%;font-size:11.5px}.carte{height:70svh}.info{top:auto;height:55%}}
 </style>
 </head>
 <body>
@@ -258,6 +267,7 @@ dl div.fort dd{color:var(--perte)}
     <button type="button" data-vue="stocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18M3 19h18M6 11c2-4 10-4 12 0"/></svg>Stocks 2022</button>
     <button type="button" data-vue="evolution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Évolution 2019-2022</button>
     <button type="button" data-vue="synthese"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Scénarios 2031</button>
+    <a class="depot" href="https://github.com/djimoyelmardo/hackathon_grp_e" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>GitHub</a>
     <div class="app" id="app" role="group" aria-label="Apparence">Apparence
       <button data-a="clair" title="Clair" aria-label="Apparence claire" style="background:#eeebe6"></button>
       <button data-a="gris" title="Gris" aria-label="Apparence grise" style="background:#8f959d"></button>
@@ -289,14 +299,12 @@ dl div.fort dd{color:var(--perte)}
 
   <section class="vue grille pres methode" id="v-pres-methode" hidden>
     <h2 class="titre-partie" id="processus"><span class="no">1</span>Processus de traitement</h2>
-    <div class="tuile c12"><div class="schema"><svg viewBox="0 0 1200 400" role="img" aria-label="Schéma du processus : l'OCS GE est rattachée aux postes ALDO par la table MUSE, la surface est multipliée par la référence en tonnes de carbone par hectare ; on en tire les stocks, l'évolution et les scénarios des zones à urbaniser."><defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--mute)"/></marker></defs><text class="col" x="10" y="18">DONNÉES</text><text class="col" x="310" y="18">CORRESPONDANCE</text><text class="col" x="590" y="18">CALCUL</text><text class="col" x="880" y="18">RÉSULTATS</text><rect class="cad" x="10" y="34" width="230" height="92" rx="10"/><text class="t" x="26" y="64">OCS GE de l'IGN</text><text class="p" x="26" y="86">Occupation du sol</text><text class="p" x="26" y="104">2019 et 2022</text><rect class="cad" x="10" y="160" width="230" height="92" rx="10"/><text class="t" x="26" y="190">Références ALDO</text><text class="p" x="26" y="212">Carbone du sol (0-30 cm),</text><text class="p" x="26" y="230">en tC/ha, par commune</text><rect class="cad" x="10" y="286" width="230" height="92" rx="10"/><text class="t" x="26" y="316">PLU des communes</text><text class="p" x="26" y="338">59 zones à urbaniser</text><text class="p" x="26" y="356">ouvertes (AUc)</text><rect class="cad" x="310" y="34" width="210" height="92" rx="10"/><text class="t" x="326" y="64">Table MUSE</text><text class="p" x="326" y="86">Couverture × usage</text><text class="p" x="326" y="104">→ poste ALDO</text><rect class="cad" x="310" y="286" width="490" height="92" rx="10"/><text class="t" x="326" y="316">Scénario 2031</text><text class="p" x="326" y="338">Tous les sols non artificialisés des zones AU sont artificialisés,</text><text class="p" x="326" y="356">dont 50, 70 ou 100 % imperméabilisés</text><rect class="calc" x="590" y="34" width="210" height="218" rx="10"/><text class="calc-t t" x="695" y="72" text-anchor="middle" style="fill:#fff">Surface (ha)</text><text x="695" y="102" text-anchor="middle" style="fill:#fff;font-size:22px">×</text><text class="t" x="695" y="130" text-anchor="middle" style="fill:#fff">Référence (tC/ha)</text><line x1="625" x2="765" y1="150" y2="150" stroke="#fff" stroke-width="2"/><text x="695" y="184" text-anchor="middle" style="fill:#fff;font-size:21px;font-weight:700">Stock (tC)</text><text x="695" y="214" text-anchor="middle" style="fill:#fff;font-size:12.5px;opacity:.85">Exemple, 2 ha de culture :</text><text x="695" y="232" text-anchor="middle" style="fill:#fff;font-size:12.5px;opacity:.85">2 × 43 = 86 tC</text><path class="fl" d="M240 80H306"/><path class="fl" d="M520 80H586"/><path class="fl" d="M240 206H586"/><path class="fl" d="M240 332H306"/><path class="fl" d="M800 80H876"/><path class="fl" d="M800 206H876"/><path class="fl" d="M695 252V282"/><path class="fl" d="M800 332H876"/><rect class="cad" x="880" y="34" width="310" height="92" rx="10"/><rect x="880" y="34" width="7" height="92" rx="3" style="fill:var(--terre)"/><text class="t" x="904" y="60">Stocks 2019 et 2022</text><text class="v" x="904" y="87" id="sc1" style="fill:var(--terre)"></text><text class="p" x="904" y="110" id="sc1b"></text><rect class="cad" x="880" y="160" width="310" height="92" rx="10"/><rect x="880" y="160" width="7" height="92" rx="3" style="fill:var(--perte)"/><text class="t" x="904" y="186">Évolution = 2022 − 2019</text><text class="v" x="904" y="213" id="sc2" style="fill:var(--perte)"></text><text class="p" x="904" y="236" id="sc2b"></text><rect class="cad" x="880" y="286" width="310" height="92" rx="10"/><rect x="880" y="286" width="7" height="92" rx="3" style="fill:var(--perte)"/><text class="t" x="904" y="312">Bilan 2031 des zones AU</text><text class="v" x="904" y="339" id="sc3" style="fill:var(--perte)"></text><text class="p" x="904" y="362" id="sc3b">à 50, 70 et 100 % imperméabilisés</text></svg></div></div>
-    <div class="tuile c5"><h2>Combien de carbone dans un hectare ? (tC/ha)</h2><div class="barres"><span style="text-align:right">Forêts</span><div class="piste"><span class="b" style="width:100.0%;background:#2e6b30"></span></div><span class="val"><b>83</b></span><span style="text-align:right">Espaces artificiels arborés</span><div class="piste"><span class="b" style="width:100.0%;background:#2e6b30"></span></div><span class="val"><b>83</b></span><span style="text-align:right">Prairies</span><div class="piste"><span class="b" style="width:66.3%;background:#7fa650"></span></div><span class="val"><b>55</b></span><span style="text-align:right">Jardins et abords enherbés</span><div class="piste"><span class="b" style="width:66.3%;background:#7fa650"></span></div><span class="val"><b>55</b></span><span style="text-align:right">Vergers</span><div class="piste"><span class="b" style="width:55.4%;background:#d9a441"></span></div><span class="val"><b>46</b></span><span style="text-align:right">Cultures</span><div class="piste"><span class="b" style="width:51.8%;background:#d9a441"></span></div><span class="val"><b>43</b></span><span style="text-align:right">Vignes</span><div class="piste"><span class="b" style="width:47.0%;background:#d9a441"></span></div><span class="val"><b>39</b></span><span style="text-align:right">Sols imperméabilisés</span><div class="piste"><span class="b" style="width:36.1%;background:#5f6b73"></span></div><span class="val"><b>30</b></span></div><div class="note">Références ALDO de 35 communes ; Espanès a ses propres valeurs. L'eau n'est pas comptée.</div></div>
-    <div class="tuile c7"><h2>Que devient un hectare de culture artificialisé ?</h2><div class="leg"><span><i style="background:#b07d1f"></i>culture</span><span><i style="background:#5f6b73"></i>imperméabilisé</span><span><i style="background:#7fa650"></i>arbustif</span><span><i style="background:#2e6b30"></i>arboré</span></div><div class="hect"><b>Aujourd'hui</b><div class="pile"><span style="width:100%;background:#b07d1f">100 %</span></div><div class="res2"><b>43,0</b> tC/ha<small class="">une culture</small></div><b>50 %</b><div class="pile"><span style="width:50%;background:#5f6b73">50 %</span><span style="width:25%;background:#7fa650">25 %</span><span style="width:25%;background:#2e6b30">25 %</span></div><div class="res2"><b>49,5</b> tC/ha<small class="pos">+6,5</small></div><b>70 %</b><div class="pile"><span style="width:70%;background:#5f6b73">70 %</span><span style="width:15%;background:#7fa650">15 %</span><span style="width:15%;background:#2e6b30">15 %</span></div><div class="res2"><b>41,7</b> tC/ha<small class="neg">−1,3</small></div><b>100 %</b><div class="pile"><span style="width:100%;background:#5f6b73">100 %</span></div><div class="res2"><b>30,0</b> tC/ha<small class="neg">−13,0</small></div></div><div class="note">Le gain à 50 % est un potentiel : il demande des décennies et des sols préservés. La perte, elle, commence avec le chantier.</div></div>
-    <div class="tuile c3 lim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18M3 19h18M12 3v8M8 7l4 4 4-4"/></svg><div><b>Sol seul</b><span>Litière, arbres et haies non comptés</span></div></div>
-    <div class="tuile c3 lim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>Des moyennes</b><span>Références régionales, pas des mesures de terrain</span></div></div>
-    <div class="tuile c3 lim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><div><b>À l'équilibre</b><span>Variation potentielle, pas une émission annuelle</span></div></div>
-    <div class="tuile c3 lim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><div><b>Zones AU seulement</b><span id="limHors"></span></div></div>
-    <div class="tuile c12 plus"><details><summary>Précisions sur le périmètre et les données</summary><ul>
+    <div class="tuile c12"><div class="schema"><svg viewBox="0 0 1200 400" role="img" aria-label="Schéma du processus : l'OCS GE est rattachée aux postes ALDO par la table MUSE, la surface est multipliée par la référence en tonnes de carbone par hectare ; on en tire les stocks, l'évolution et les scénarios des zones à urbaniser."><defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--mute)"/></marker></defs><text class="col" x="10" y="18">DONNÉES</text><text class="col" x="310" y="18">CORRESPONDANCE</text><text class="col" x="590" y="18">CALCUL</text><text class="col" x="880" y="18">RÉSULTATS</text><rect class="cad" x="10" y="34" width="230" height="92" rx="10"/><text class="t" x="26" y="64">OCS GE de l'IGN</text><text class="p" x="26" y="86">Occupation du sol</text><text class="p" x="26" y="104">2019 et 2022</text><rect class="cad" x="10" y="160" width="230" height="92" rx="10"/><text class="t" x="26" y="190">Références ALDO</text><text class="p" x="26" y="212">Carbone du sol (0-30 cm),</text><text class="p" x="26" y="230">en tC/ha, par commune</text><rect class="cad" x="10" y="286" width="230" height="92" rx="10"/><text class="t" x="26" y="316">PLU des communes</text><text class="p" x="26" y="338">59 zones à urbaniser</text><text class="p" x="26" y="356">ouvertes (AUc)</text><rect class="cad" x="310" y="34" width="210" height="92" rx="10"/><text class="t" x="326" y="64">Table MUSE</text><text class="p" x="326" y="86">Couverture × usage</text><text class="p" x="326" y="104">→ poste ALDO</text><rect class="cad" x="310" y="286" width="490" height="92" rx="10"/><text class="t" x="326" y="316">Scénario 2031</text><text class="p" x="326" y="338">Tous les sols non artificialisés des zones AU sont artificialisés,</text><text class="p" x="326" y="356">dont 50, 70 ou 100 % imperméabilisés</text><rect class="calc" x="590" y="34" width="210" height="218" rx="10"/><text class="calc-t t" x="695" y="72" text-anchor="middle" style="fill:#fff">Surface (ha)</text><text x="695" y="102" text-anchor="middle" style="fill:#fff;font-size:22px">×</text><text class="t" x="695" y="130" text-anchor="middle" style="fill:#fff">Référence (tC/ha)</text><line x1="625" x2="765" y1="150" y2="150" stroke="#fff" stroke-width="2"/><text x="695" y="184" text-anchor="middle" style="fill:#fff;font-size:21px;font-weight:700">Stock (tC)</text><text x="695" y="214" text-anchor="middle" style="fill:#fff;font-size:12.5px;opacity:.85">Exemple, 2 ha de culture :</text><text x="695" y="232" text-anchor="middle" style="fill:#fff;font-size:12.5px;opacity:.85">2 × 43 = 86 tC</text><path class="fl" d="M240 80H306"/><path class="fl" d="M520 80H586"/><path class="fl" d="M240 206H586"/><path class="fl" d="M240 332H306"/><path class="fl" d="M800 80H876"/><path class="fl" d="M800 206H876"/><path class="fl" d="M695 252V282"/><path class="fl" d="M800 332H876"/><rect class="cad" x="880" y="34" width="310" height="92" rx="10"/><rect x="880" y="34" width="7" height="92" rx="3" style="fill:var(--terre)"/><text class="t" x="904" y="74">Stocks 2019 et 2022</text><text class="p" x="904" y="98">par carreau, zone AU et commune</text><rect class="cad" x="880" y="160" width="310" height="92" rx="10"/><rect x="880" y="160" width="7" height="92" rx="3" style="fill:var(--gain)"/><text class="t" x="904" y="200">Évolution = 2022 − 2019</text><text class="p" x="904" y="224">par origine du changement</text><rect class="cad" x="880" y="286" width="310" height="92" rx="10"/><rect x="880" y="286" width="7" height="92" rx="3" style="fill:var(--perte)"/><text class="t" x="904" y="326">Bilan 2031 des zones AU</text><text class="p" x="904" y="350">par zone, commune et scénario</text></svg></div></div>
+    <div class="tuile c12 plus"><details><summary>Limites et périmètre</summary><ul>
+      <li>Sol seul, de 0 à 30 cm : la litière, les arbres et les haies ne sont pas comptés.</li>
+      <li>Références régionales moyennes, pas des mesures de terrain.</li>
+      <li>Les bilans sont des variations potentielles à l'équilibre, pas des émissions annuelles.</li>
+      <li>Seules les zones AU sont simulées, alors que l'artificialisation a aussi lieu ailleurs.</li>
       <li>Les 210 ha modifiés entre 2019 et 2022 correspondent à la couche des différences publiée par l'IGN.</li>
       <li>Les zones sont choisies d'après leur type dans le standard CNIG des PLU (AUc), pas d'après leur libellé. Cinq d'entre elles sont fermées d'après leur règlement.</li>
       <li>Hors périmètre : la zone « UBb » de Montgiscard (53,6 ha, déclarée AUc mais déjà urbaine) et une zone d'Aureville de 0,006 m².</li>
@@ -318,18 +326,22 @@ dl div.fort dd{color:var(--perte)}
     <div id="slot-carte">
     <div class="carte" id="cadre-carte">
       <div id="map"></div>
-      <div class="flot couches" id="couches">
-        <b>Fond de plan</b>
-        <label><input type="radio" name="fond" value="plan" checked>Plan IGN</label>
-        <label><input type="radio" name="fond" value="ortho">Photographie aérienne</label>
-        <label><input type="radio" name="fond" value="aucun">Aucun</label>
-        <hr><b>Thème</b>
-        <label><input type="radio" name="theme" value="scen" checked>Bilan simulé 2031 (zones AU)</label>
-        <label><input type="radio" name="theme" value="stock">Stock 2022 (carreaux 200 m)</label>
-        <label><input type="radio" name="theme" value="dens">Densité moyenne 2022 (communes)</label>
-        <label><input type="radio" name="theme" value="evol">Variation 2019-2022 (carreaux)</label>
-        <label><input type="radio" name="theme" value="evolc">Variation 2019-2022 (communes)</label>
-        <label><input type="radio" name="theme" value="chg">Changements 2019-2022 par origine</label>
+      <div class="choix" id="choix">
+        <div class="cm"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Fond de carte</button>
+          <div class="flot" id="menuF" hidden>
+            <label><input type="radio" name="fond" value="plan" checked>Plan IGN</label>
+            <label><input type="radio" name="fond" value="ortho">Photographie aérienne</label>
+            <label><input type="radio" name="fond" value="aucun">Aucun</label>
+          </div></div>
+        <div class="cm"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8.5 12 14l10-5.5zM2 13l10 5.5L22 13M2 17.2l10 5.3 10-5.3"/></svg>Couches<span class="nb" id="nbC">1</span></button>
+          <div class="flot" id="menuC" hidden>
+            <label><input type="checkbox" value="stock">Stock 2022 (carreaux)</label>
+            <label><input type="checkbox" value="dens">Densité 2022 (communes)</label>
+            <label><input type="checkbox" value="evol">Variation 2019-2022 (carreaux)</label>
+            <label><input type="checkbox" value="evolc">Variation 2019-2022 (communes)</label>
+            <label><input type="checkbox" value="chg">Changements 2019-2022</label>
+            <label><input type="checkbox" value="scen" checked>Bilan 2031 (zones AU)</label>
+          </div></div>
       </div>
       <div class="flot legende" id="legende"></div>
       <div class="flot lecture" id="lecture"></div>
@@ -352,7 +364,6 @@ dl div.fort dd{color:var(--perte)}
     </nav>
     <div id="slot-panneau">
   <section class="sousvue grille pres" id="r-cles" hidden>
-    <div class="tuile c12"><p class="chapo">Ce qu'il faut retenir pour le Sicoval. Les stocks sont <span class="tag est">estimés</span>, les changements 2019-2022 <span class="tag obs">observés</span> et les bilans 2031 <span class="tag sim">simulés</span> : chaque chiffre de l'outil précise sa nature.</p></div>
     <div class="tuile c4 msg" style="--a:var(--terre)"><div class="n" id="m1n"></div><h2 id="m1t"></h2><p id="m1p"></p><button class="aller" data-aller="stocks">Explorer les stocks →</button></div>
     <div class="tuile c4 msg" style="--a:var(--bois)"><div class="n" id="m2n"></div><h2 id="m2t"></h2><p id="m2p"></p><button class="aller" data-aller="stocks">Explorer les stocks →</button></div>
     <div class="tuile c4 msg" style="--a:#5f6b73"><div class="n" id="m3n"></div><h2 id="m3t"></h2><p id="m3p"></p><button class="aller" data-aller="stocks">Comparer aux chiffres d'ALDO →</button></div>
@@ -384,7 +395,7 @@ dl div.fort dd{color:var(--perte)}
     <div class="tuile ind c3" style="--a:var(--perte)"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg></div><div><div class="v" id="s3v"></div><div class="t">Stock dans les zones AU <span class="tag est">estimé</span></div><div class="d" id="s3d"></div></div></div>
     <div class="tuile ind c3" style="--a:#5f6b73"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg></div><div><div class="v" id="s4v"></div><div class="t">Écart aux stocks ALDO publiés</div><div class="d" id="s4d"></div></div></div>
     <div class="tuile c7"><h2 id="g6t">Densité moyenne 2022 par commune (tC/ha)</h2><div class="tab" style="max-height:360px"><div class="barres" id="g6"></div></div><div class="note">Cliquez une commune pour l'ajouter à la sélection ou l'en retirer.</div></div>
-    <div class="tuile c5"><h2>Les forêts : un dixième du territoire, près d'un cinquième du stock</h2><div class="leg"><span><i style="background:var(--surf)"></i>part de la surface</span><span><i style="background:var(--terre)"></i>part du stock</span></div><div class="barres" id="g5" style="grid-template-columns:minmax(0,12em) minmax(0,1fr) max-content"></div><div class="note">Sicoval, 2022.</div></div>
+    <div class="tuile c5"><h2>Surface et stock par occupation du sol</h2><div class="leg"><span><i style="background:var(--surf)"></i>part de la surface</span><span><i style="background:var(--terre)"></i>part du stock</span></div><div class="barres" id="g5" style="grid-template-columns:minmax(0,12em) minmax(0,1fr) max-content"></div><div class="note">Sicoval, 2022.</div></div>
     <div class="tuile c12"><h2>Stocks des 36 communes</h2><div class="tab"><table id="ts"><thead><tr><th>Commune</th><th>Surface (ha)</th><th>Stock 2019 (tC)</th><th>Stock 2022 (tC)</th><th>Densité 2022 (tC/ha)</th><th>ALDO, sol seul (tC)</th><th>Écart à ALDO</th><th>Stock en zones AU (tC)</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div><div class="note">Stocks estimés par polygone d'occupation du sol (références ALDO), pas mesurés. Cliquez une ligne pour sélectionner la commune.</div></div>
   </section>
 
@@ -406,7 +417,7 @@ dl div.fort dd{color:var(--perte)}
   </section>
 
   <footer class="pied">
-    <div><b>© 2026 Groupe E, Hackathon Géodatalab</b> · Données © IGN (OCS GE, BD TOPO), © ADEME (ALDO), zonage des PLU : Géoportail de l'urbanisme · Fonds de carte © IGN Géoplateforme · Cartographie MapLibre GL JS · Réalisé avec l'assistance de l'IA Claude (Anthropic) · <button type="button" class="lien" id="creditsB">Crédits et droits</button></div>
+    <div><b>© 2026 Groupe E, Hackathon Géodatalab</b> · Données © IGN (OCS GE, BD TOPO), © ADEME (ALDO), zonage des PLU : Géoportail de l'urbanisme · Fonds de carte © IGN Géoplateforme · Cartographie MapLibre GL JS · Réalisé avec l'assistance de l'IA Claude (Anthropic) · <button type="button" class="lien" id="creditsB">Crédits et droits</button> · <a class="lien" href="https://github.com/djimoyelmardo/hackathon_grp_e" target="_blank" rel="noopener">Code source sur GitHub</a></div>
     <div>Calculs en Lambert-93, diffusion en WGS84. Travail réalisé par le groupe E lors du hackathon Géodatalab 2026 : ce n'est pas une publication de l'AUAT ni du Sicoval. Les logos restent la propriété de leurs titulaires.</div>
   </footer>
 </div>
@@ -414,7 +425,7 @@ dl div.fort dd{color:var(--perte)}
   <button class="ferme" id="creditsF" aria-label="Fermer">×</button>
   <h2 id="creditsT">Crédits et droits</h2>
   <p>Application, traitements, cartes et textes : <b>© 2026 Groupe E, Hackathon Géodatalab</b>. Réalisé pour le défi de l'AUAT ; ce n'est pas une publication de l'AUAT ni du Sicoval. Les stocks sont des estimations fondées sur des références moyennes, pas des mesures de terrain.</p>
-  <p>Couches de résultats (stocks 2019 et 2022, densités communales, scénarios des zones AU) : © 2026 Groupe E.</p>
+  <p>Couches de résultats (stocks 2019 et 2022, densités communales, scénarios des zones AU) : © 2026 Groupe E. Scripts et données diffusées : <a class="lien" href="https://github.com/djimoyelmardo/hackathon_grp_e" target="_blank" rel="noopener">dépôt GitHub du projet</a>.</p>
   <table><thead><tr><th>Élément</th><th>Producteur</th><th>Droits et conditions</th></tr></thead><tbody>
     <tr><td>OCS GE 2019 et 2022, différentiel 2019-2022</td><td>IGN</td><td>© IGN, Licence Ouverte Etalab 2.0</td></tr>
     <tr><td>Limites communales (BD TOPO)</td><td>IGN</td><td>© IGN, Licence Ouverte Etalab 2.0</td></tr>
@@ -444,11 +455,13 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const dec = v => Math.abs(v) < 0.5 ? '0' : sg(v);
 const cls = v => v < -0.5 ? 'neg' : v > 0.5 ? 'pos' : '';
 const ST = {ouverte: 'ouverte', fermee_selon_reglement: "fermée (règlement)", a_verifier: 'à vérifier', variante_U_servitude_projet: 'zone U « AU » (variante)'};
-const S = {taux: 70, per: 'auc', coms: new Set(), vue: 'pres-contexte', sous: 'stocks', theme: 'scen', fond: 'plan', sel: null, app: 'clair'};
+const S = {taux: 70, per: 'auc', coms: new Set(), vue: 'pres-contexte', sous: 'stocks', couches: new Set(['scen']), fond: 'plan', sel: null, app: 'clair'};
 const DASH = ['stocks', 'evolution', 'synthese'];   /* tableaux de bord en pleine largeur */
 const VUES = ['pres-contexte', 'pres-methode', 'pres-resultats', 'carte', ...DASH];
 const cote = () => S.vue === 'pres-resultats';        /* carte et tableau de bord côte à côte */
 const SOUS_THEME = {stocks: 'stock', evolution: 'evol', synthese: 'scen'};
+const SURF = {dens: 'com-dens', evolc: 'com-evolc', stock: 'car-stock', evol: 'car-evol'};   /* couches qui couvrent tout le territoire */
+const dessus = () => [...S.couches].at(-1);                                                  /* dernière couche cochée */
 const THEME_SOUS = {stock: 'stocks', dens: 'stocks', evol: 'evolution', evolc: 'evolution', chg: 'evolution', scen: 'synthese'};
 const SOUS_HASH = {stocks: 'stocks', evolution: 'evolution', synthese: 'scenarios', cles: 'messages'};
 const PRES_LIB = {'pres-contexte': 'Contexte', 'pres-methode': 'Méthodologie', 'pres-resultats': 'Résultats'};
@@ -495,10 +508,10 @@ const perFiltre = () => S.per === 'u' ? ['has', 'id'] : S.per === 'ouv' ? ['all'
 /* ---------------- carte ---------------- */
 const WMTS = (l, f) => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=${f}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
 let map = null, carteOk = false;
-/* marges de cadrage adaptées à la largeur de la carte (panneau des couches à gauche, fiche à droite) */
+/* marges de cadrage adaptées à la largeur de la carte (légende à gauche, fiche à droite) */
 function marges(fiche) {
   const el = $('#cadre-carte'), W = el.clientWidth || 1000, H = el.clientHeight || 600;
-  const g = W > 700 ? Math.min(270, W * 0.3) : 30, d = fiche && W > 700 ? Math.min(400, W * 0.38) : 30, v = Math.min(40, H * 0.08);
+  const g = W > 700 ? Math.min(150, W * 0.16) : 30, d = fiche && W > 700 ? Math.min(400, W * 0.38) : 30, v = Math.min(40, H * 0.08);
   return {top: v, bottom: v, left: g, right: d};
 }
 function creerCarte() {
@@ -516,7 +529,7 @@ function creerCarte() {
   });
   map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-left');
   map.addControl(new maplibregl.ScaleControl({unit: 'metric'}), 'bottom-right');
-  map.addControl(new maplibregl.FullscreenControl(), 'top-left');
+  map.addControl(new maplibregl.FullscreenControl({container: $('#cadre-carte')}), 'top-left');
   map.once('style.load', () => {
     map.addSource('car', {type: 'geojson', data: D.carreaux});
     map.addSource('chg', {type: 'geojson', data: D.changements});
@@ -524,10 +537,11 @@ function creerCarte() {
     map.addSource('cont', {type: 'geojson', data: D.contour});
     map.addSource('zon', {type: 'geojson', data: D.zones});
     map.addSource('pts', {type: 'geojson', data: D.zones_points});
+    map.addLayer({id: 'com-dens', type: 'fill', source: 'com', paint: {'fill-color': stepExpr(['get', 'tcha'], C_DENS), 'fill-opacity': 0.75}});
+    map.addLayer({id: 'com-evolc', type: 'fill', source: 'com', paint: {'fill-color': stepExpr(['get', 'obs'], C_EVOLC), 'fill-opacity': 0.75}});
     map.addLayer({id: 'car-stock', type: 'fill', source: 'car', paint: {'fill-color': stepExpr(['get', 's'], C_STOCK), 'fill-opacity': 0.72}});
     map.addLayer({id: 'car-evol', type: 'fill', source: 'car', paint: {'fill-color': stepExpr(['get', 'v'], C_EVOL), 'fill-opacity': ['case', ['<', ['abs', ['get', 'v']], 1], 0.1, 0.85]}});
-    map.addLayer({id: 'chg', type: 'fill', source: 'chg', paint: {'fill-color': ['match', ['get', 'e'], ...Object.entries(EFFETS).flatMap(([k, [c]]) => [k, c]), '#999'], 'fill-opacity': 0.85, 'fill-outline-color': '#3a2617'}});
-    map.addLayer({id: 'com-theme', type: 'fill', source: 'com', paint: {'fill-color': '#ccc', 'fill-opacity': 0.75}});
+    map.addLayer({id: 'chg', type: 'fill', source: 'chg', paint: {'fill-color': ['match', ['get', 'e'], ...Object.entries(EFFETS).flatMap(([k, [c]]) => [k, c]), '#999'], 'fill-opacity': 0.9, 'fill-outline-color': ['step', ['zoom'], 'rgba(0,0,0,0)', 13, '#3a2617']}});
     map.addLayer({id: 'com-fill', type: 'fill', source: 'com', paint: {'fill-color': '#000', 'fill-opacity': 0}});
     map.addLayer({id: 'com-line', type: 'line', source: 'com', paint: {'line-color': '#3a2617', 'line-width': 0.8, 'line-opacity': 0.55}});
     map.addLayer({id: 'com-sel', type: 'line', source: 'com', filter: ['==', ['get', 'insee'], ''], paint: {'line-color': '#3a2617', 'line-width': 3}});
@@ -557,22 +571,24 @@ function creerCarte() {
     else if (S.coms.size) cadrerComs();
   });
 }
+let ordreC = '';
 function peindreCarte() {
   if (!carteOk) return;
-  const t = S.theme, vis = (id, on) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
-  vis('car-stock', t === 'stock'); vis('car-evol', t === 'evol'); vis('chg', t === 'chg');
-  vis('com-theme', t === 'dens' || t === 'evolc');
-  map.setPaintProperty('com-theme', 'fill-color', t === 'evolc' ? stepExpr(['get', 'obs'], C_EVOLC) : stepExpr(['get', 'tcha'], C_DENS));
-  vis('zon-fill', true); vis('zon-cer', t === 'scen');
+  const on = c => S.couches.has(c), vis = (id, o) => map.setLayoutProperty(id, 'visibility', o ? 'visible' : 'none');
+  Object.entries(SURF).forEach(([c, id]) => vis(id, on(c)));
+  vis('chg', on('chg'));
+  const ordre = [...S.couches].filter(c => SURF[c]).join();   /* la dernière couche cochée passe au-dessus */
+  if (ordre !== ordreC) { ordreC = ordre; if (ordre) ordre.split(',').forEach(c => map.moveLayer(SURF[c], 'chg')); }
+  vis('zon-fill', true); vis('zon-cer', on('scen'));
   vis('plan', S.fond === 'plan'); vis('ortho', S.fond === 'ortho');
   const k = exprBilan();
-  map.setPaintProperty('zon-fill', 'fill-color', t === 'scen' ? stepExpr(k, C_BILAN) : '#ffffff');
-  map.setPaintProperty('zon-fill', 'fill-opacity', t === 'scen' ? 0.9 : 0.01);
+  map.setPaintProperty('zon-fill', 'fill-color', on('scen') ? stepExpr(k, C_BILAN) : '#ffffff');
+  map.setPaintProperty('zon-fill', 'fill-opacity', on('scen') ? 0.9 : 0.01);
   map.setPaintProperty('zon-cer', 'circle-color', stepExpr(k, C_BILAN));
   const r = ['+', 3, ['*', 20 / Math.sqrt(VMAX), ['sqrt', ['abs', k]]]];
   map.setPaintProperty('zon-cer', 'circle-radius', ['interpolate', ['linear'], ['zoom'], 9, ['*', 0.8, r], 12, ['*', 1.3, r]]);
   const fz = S.coms.size ? ['all', perFiltre(), ['in', ['get', 'insee'], ['literal', [...S.coms]]]] : perFiltre();
-  map.setFilter('zon-fill', fz);
+  map.setFilter('zon-fill', fz); map.setFilter('zon-line', fz);
   map.setFilter('zon-cer', ['all', fz, ['>=', ['abs', k], 0.5]]);
   map.setFilter('zon-sel', ['==', ['get', 'id'], S.sel?.t === 'z' ? S.sel.id : '']);
   map.setFilter('com-sel', ['in', ['get', 'insee'], ['literal', [...S.coms, ...(S.sel?.t === 'c' ? [S.sel.id] : [])]]]);
@@ -588,28 +604,30 @@ function peindreCarte() {
 }
 function legende() {
   const sw = (t, lab) => t.map(([, c], i) => `<div><i style="background:${c}"></i>${lab[i]}</div>`).join('');
-  let h;
-  if (S.theme === 'stock') h = '<b>Densité 2022 du carreau (tC/ha, estimée)</b>' + sw(C_STOCK, ['moins de 30', '30 à 46', '46 à 55', '55 à 68', '68 et plus']);
-  else if (S.theme === 'dens') h = '<b>Densité moyenne 2022 de la commune (tC/ha, estimée)</b>' + sw(C_DENS, ['moins de 46', '46 à 48', '48 à 50', '50 à 54', '54 et plus']);
-  else if (S.theme === 'evolc') h = '<b>Variation du stock 2019-2022 de la commune (tC)</b>' + sw(C_EVOLC, ['perte de 100 et plus', 'perte de 50 à 100', 'perte de 20 à 50', 'perte de 5 à 20', 'moins de 5', 'gain de 5 et plus']);
-  else if (S.theme === 'evol') h = '<b>Variation du stock 2019-2022 (tC par carreau)</b>' + sw(C_EVOL, ['perte de 20 et plus', 'perte de 5 à 20', 'perte de 1 à 5', 'moins de 1', 'gain de 1 à 5', 'gain de 5 et plus']);
-  else if (S.theme === 'chg') h = '<b>Changements 2019-2022, par origine</b>' + Object.values(EFFETS).map(([c, l]) => `<div><i style="background:${c}"></i>${l}</div>`).join('') + '<small>Zoomez : les morceaux modifiés sont petits.</small>';
-  else h = `<b>Bilan simulé 2031 par zone AU, ${S.taux} % imperméabilisé (tC)</b>` + sw(C_BILAN, ['perte de 100 et plus', 'perte de 50 à 100', 'perte de 20 à 50', 'perte de 5 à 20', 'proche de 0', 'gain de 5 à 20', 'gain de 20 et plus']) + '<small>Cercles proportionnels au bilan ; ils s\'effacent quand on zoome.</small>';
-  $('#legende').innerHTML = h;
+  const L = {
+    stock: () => ['Stock 2022 (tC/ha)', sw(C_STOCK, ['moins de 30', '30 à 46', '46 à 55', '55 à 68', '68 et plus'])],
+    dens: () => ['Densité 2022 par commune (tC/ha)', sw(C_DENS, ['moins de 46', '46 à 48', '48 à 50', '50 à 54', '54 et plus'])],
+    evol: () => ['Variation 2019-2022 par carreau (tC)', sw(C_EVOL, ['perte de 20 et plus', 'perte de 5 à 20', 'perte de 1 à 5', 'moins de 1', 'gain de 1 à 5', 'gain de 5 et plus'])],
+    evolc: () => ['Variation 2019-2022 par commune (tC)', sw(C_EVOLC, ['perte de 100 et plus', 'perte de 50 à 100', 'perte de 20 à 50', 'perte de 5 à 20', 'moins de 5', 'gain de 5 et plus'])],
+    chg: () => ['Changements 2019-2022', Object.values(EFFETS).map(([c, l]) => `<div><i style="background:${c}"></i>${l}</div>`).join('')],
+    scen: () => [`Bilan 2031, ${S.taux} % imperméabilisé (tC)`, sw(C_BILAN, ['perte de 100 et plus', 'perte de 50 à 100', 'perte de 20 à 50', 'perte de 5 à 20', 'proche de 0', 'gain de 5 à 20', 'gain de 20 et plus'])]};
+  $('#legende').innerHTML = [...S.couches].reverse().map(c => { const [t, h] = L[c](); return `<section><b>${t}</b>${h}</section>`; }).join('');
 }
 function lecture(e) {
-  const couches = {scen: ['zon-fill'], stock: ['zon-fill', 'car-stock'], evol: ['zon-fill', 'car-evol'], chg: ['zon-fill', 'chg'], dens: [], evolc: []}[S.theme];
-  const fs = map.queryRenderedFeatures(e.point, {layers: couches.filter(l => map.getLayer(l))});
+  const on = c => S.couches.has(c), vues = new Set();
+  const fs = map.queryRenderedFeatures(e.point, {layers: ['zon-fill', 'chg', 'car-stock', 'car-evol']});
   const com = map.queryRenderedFeatures(e.point, {layers: ['com-fill']})[0];
   let h = com ? `<b>${esc(com.properties.nom)}</b>` : '';
-  if (com && S.theme === 'dens') h += `<br>${F2.format(+com.properties.tcha)} tC/ha en 2022, ${f0(+com.properties.s22)} tC`;
-  if (com && S.theme === 'evolc') h += `<br>${sg(+com.properties.obs)} tC entre 2019 et 2022`;
+  if (com && on('dens')) h += `<br>Commune : ${F2.format(+com.properties.tcha)} tC/ha en 2022`;
+  if (com && on('evolc')) h += `<br>Commune : ${sg(+com.properties.obs)} tC entre 2019 et 2022`;
   for (const f of fs) {
-    const p = f.properties;
-    if (f.layer.id === 'zon-fill') { h += `<br>Zone ${esc(p.lib)} : bilan ${dec(val(ZI.get(p.id)))} tC (${S.taux} % imperméabilisé)`; break; }
-    if (f.layer.id === 'car-stock') h += `<br>Carreau 200 m : ${f1(+p.s)} tC/ha en 2022`;
-    if (f.layer.id === 'car-evol') h += `<br>Carreau 200 m : ${sg(+p.v)} tC entre 2019 et 2022`;
-    if (f.layer.id === 'chg') h += `<br>${esc(p.g19)} → ${esc(p.g22)}, ${f1(+p.ha)} ha : ${sg(+p.d)} tC`;
+    const p = f.properties, id = f.layer.id;
+    if (vues.has(id)) continue;   /* une ligne par couche */
+    vues.add(id);
+    if (id === 'zon-fill') h += `<br>Zone ${esc(p.lib)} : bilan ${dec(val(ZI.get(p.id)))} tC (${S.taux} % imperméabilisé)`;
+    if (id === 'car-stock') h += `<br>Carreau : ${f1(+p.s)} tC/ha en 2022`;
+    if (id === 'car-evol') h += `<br>Carreau : ${sg(+p.v)} tC entre 2019 et 2022`;
+    if (id === 'chg') h += `<br>${esc(p.g19)} → ${esc(p.g22)}, ${f1(+p.ha)} ha : ${sg(+p.d)} tC`;
   }
   $('#lecture').innerHTML = $('#info').hidden ? h : '';
 }
@@ -682,7 +700,7 @@ $('#info').addEventListener('click', e => {
   if (!b) return;
   if (b.id === 'infoF') { S.sel = null; info(); maj(); }
   else if (b.dataset.zone) selZone(b.dataset.zone, false);
-  else if (b.dataset.filtre !== undefined) { S.coms = new Set([b.dataset.filtre]); majCom(); const d = S.sel?.t === 'z' ? 'synthese' : THEME_SOUS[S.theme]; if (cote()) montrer('pres-resultats', d); else montrer(d); maj(); window.scrollTo(0, 0); }
+  else if (b.dataset.filtre !== undefined) { S.coms = new Set([b.dataset.filtre]); majCom(); const d = S.sel?.t === 'z' ? 'synthese' : THEME_SOUS[dessus()] || 'stocks'; if (cote()) montrer('pres-resultats', d); else montrer(d); maj(); window.scrollTo(0, 0); }
   else if (b.dataset.fiche) visio(b.dataset.fiche);
 });
 function visio(id) {
@@ -699,7 +717,7 @@ function visio(id) {
 }
 function fermerVisio() { $('#visio').hidden = true; $('#visioC').innerHTML = ''; }
 $('#visio').addEventListener('click', e => { if (['visioF', 'visio', 'visioC'].includes(e.target.id)) fermerVisio(); });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#visio').hidden) fermerVisio(); else if (!$('#credits').hidden) $('#credits').hidden = true; else { ouvrirCom(false); ouvrirMenuP(false); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#visio').hidden) fermerVisio(); else if (!$('#credits').hidden) $('#credits').hidden = true; else { ouvrirCom(false); ouvrirMenuP(false); ouvrirChoix(null); } });
 $('#creditsB').addEventListener('click', () => { $('#credits').hidden = false; $('#creditsF').focus(); });
 $('#credits').addEventListener('click', e => { if (e.target.id === 'credits' || e.target.closest('#creditsF')) $('#credits').hidden = true; });
 
@@ -779,12 +797,12 @@ const TAUX3 = [50, 70, 100];
 function synthese() {
   const zs = zonesF(), a = scenario(zs), cs = S.coms.size, cNom = cs ? nomSel() : 'Sicoval', pl = n => n > 1 ? 's' : '';
   const s22 = cs ? comsSel().reduce((x, c) => x + c.s22, 0) : D.sicoval.stock_2022;
-  $('#scT').textContent = `${cNom}, ${S.taux} % de la surface artificialisée est imperméabilisée`;
+  $('#scT').textContent = `${cNom}, ${S.taux} % imperméabilisé`;
   $('#i1v').textContent = `${f1(a.art)} ha`;
   $('#i1d').textContent = a.n ? `${f0(100 * a.art / a.surf)} % des ${f1(a.surf)} ha de ${a.n} zone${pl(a.n)} AU ; le reste est déjà artificialisé` : 'aucune zone AU';
   $('#i2v').textContent = `${f0(a.na)} tC`;
   $('#i2d').textContent = a.art > 0.005 ? `${f1(a.na / a.art)} tC/ha, soit ${f0(a.na * 44 / 12)} tCO₂e et ${F2.format(100 * a.na / s22)} % du stock ${cs ? 'communal' : 'du Sicoval'}` : '–';
-  $('#i3v').textContent = `${dec(a.bilan)} tC`;
+  $('#i3v').innerHTML = `${dec(a.bilan)} tC <small>${pct(a.pct)}</small>`;
   $('#i3v').style.color = a.bilan < -0.5 ? 'var(--perte)' : a.bilan > 0.5 ? 'var(--gain)' : '';
   $('#i3d').textContent = `${pct(a.pct)} du stock de ces sols, soit ${dec(a.bilan * 44 / 12)} tCO₂e`;
   $('#i3c').textContent = a.bilan > 0.5 ? 'gain potentiel, à l\'équilibre' : cs ? '' : `${F1.format(a.bilan / ARTIF.dtc)} fois la perte par artificialisation de 2019-2022`;
@@ -870,7 +888,7 @@ function evolution() {
   const s19 = cs ? somC(cs, 's19') : D.sicoval.stock_2019, s22 = cs ? somC(cs, 's22') : D.sicoval.stock_2022, surf = cs ? somC(cs, 'surf') : D.sicoval.surf_ha;
   const obs = ordre.reduce((a, e) => a + valE(e), 0), ha = cs ? somC(cs, 'artif') : ARTIF.ha, va = valE('artificialisation');
   const p2 = v => `${v > 0.005 ? '+' : v < -0.005 ? '−' : ''}${F2.format(Math.abs(v))}`;
-  $('#e1v').textContent = `${dec(obs)} tC`;
+  $('#e1v').innerHTML = `${dec(obs)} tC <small>${p2(100 * obs / s19)} %</small>`;
   $('#e1d').textContent = `${p2(100 * obs / s19)} %, soit ${dec(obs * 44 / 12)} tCO₂e : de ${f0(s19)} tC en 2019 à ${f0(s22)} en 2022`;
   $('#e2v').textContent = `${f1(ha)} ha`;
   $('#e2d').textContent = `${f1(ha / AN_OBS)} ha/an ; ${dec(va)} tC${ha >= 0.5 ? `, soit ${sg(va / ha)} tC par hectare artificialisé` : ''}`;
@@ -961,8 +979,8 @@ function montrer(v, sous, ancre) {
   }
   if (cote()) {
     document.querySelectorAll('#sousR button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sous === S.sous)));
-    /* le sous-onglet règle le thème de la carte (plusieurs thèmes possibles par sous-onglet) */
-    if (SOUS_THEME[S.sous] && THEME_SOUS[S.theme] !== S.sous) { S.theme = SOUS_THEME[S.sous]; $(`#couches input[name=theme][value=${S.theme}]`).checked = true; peindreCarte(); }
+    /* le sous-onglet affiche sa couche, sauf si une couche du même sujet est déjà cochée */
+    if (SOUS_THEME[S.sous] && ![...S.couches].some(c => THEME_SOUS[c] === S.sous)) { S.couches = new Set([SOUS_THEME[S.sous]]); cocher(); peindreCarte(); }
     $('.panneau').scrollTop = 0;
   }
   placerCarte();
@@ -986,13 +1004,35 @@ $('#taux').addEventListener('input', e => { S.taux = +e.target.value; maj(); });
 $('#pre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.taux = +b.dataset.v; $('#taux').value = S.taux; maj(); });
 $('#per').addEventListener('change', e => { S.per = e.target.value; maj(); });
 $('#raz').addEventListener('click', () => { Object.assign(S, {taux: 70, per: 'auc', coms: new Set(), sel: null}); $('#taux').value = 70; $('#per').value = 'auc'; majCom(); info(); if (carteOk) map.fitBounds(D.emprise, {padding: marges(false)}); maj(); });
-document.querySelectorAll('#couches input').forEach(i => i.addEventListener('change', () => {
-  S.fond = $('#couches input[name=fond]:checked').value; S.theme = $('#couches input[name=theme]:checked').value; peindreCarte();
-  if (cote() && THEME_SOUS[S.theme] !== S.sous) montrer('pres-resultats', THEME_SOUS[S.theme]);   /* la carte règle le tableau de bord */
-}));
+/* menus de la carte : ils se referment quand le curseur en sort, ou par un clic ailleurs (écran tactile) */
+function cocher() { document.querySelectorAll('#menuC input').forEach(i => { i.checked = S.couches.has(i.value); }); $('#nbC').textContent = S.couches.size; }
+function ouvrirChoix(cm) { document.querySelectorAll('#choix .cm').forEach(m => { const o = m === cm; m.querySelector('.flot').hidden = !o; m.querySelector('button').setAttribute('aria-expanded', String(o)); }); }
+document.querySelectorAll('#choix .cm').forEach(m => {
+  let t;
+  m.querySelector('button').addEventListener('click', () => ouvrirChoix(m.querySelector('.flot').hidden ? m : null));
+  m.addEventListener('pointerenter', () => clearTimeout(t));
+  m.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') t = setTimeout(() => { if (!m.querySelector('.flot').hidden) ouvrirChoix(null); }, 250); });
+});
+document.addEventListener('click', e => { if (!e.target.closest('#choix')) ouvrirChoix(null); });
+$('#menuF').addEventListener('change', e => { S.fond = e.target.value; peindreCarte(); });
+$('#menuC').addEventListener('change', e => {
+  const c = e.target.value;
+  if (e.target.checked) S.couches.add(c); else S.couches.delete(c);
+  cocher(); peindreCarte();
+  if (e.target.checked && cote() && THEME_SOUS[c] !== S.sous) montrer('pres-resultats', THEME_SOUS[c]);   /* la carte règle le tableau de bord */
+});
+/* explications des tuiles, affichées au survol du « i » */
+function aides() {
+  document.querySelectorAll('.sousvue .tuile').forEach(t => {
+    const txt = [...t.querySelectorAll('.d,.cmp,.note,p')].map(x => x.textContent.trim()).filter(x => x && x !== '–').map(x => x[0].toUpperCase() + x.slice(1)).join('\n');
+    let b = t.querySelector('.aide');
+    if (!b && txt) { b = document.createElement('button'); b.type = 'button'; b.className = 'aide'; b.textContent = 'i'; t.append(b); }
+    if (b) { b.hidden = !txt; b.dataset.t = txt; b.setAttribute('aria-label', txt); }
+  });
+}
 function maj() {
   $('#tauxv').textContent = `${S.taux} %`;
-  peindreCarte(); synthese(); stocks(); evolution(); if (S.sel) info();
+  peindreCarte(); synthese(); stocks(); evolution(); aides(); if (S.sel) info();
 }
 const AUC = Z.filter(z => !/variante/.test(z.statut));
 const ecart = Math.max(...D.bilan.filter(x => x.per === 'auc').map(x => Math.abs(scenario(AUC, x.taux).bilan - x.b)));
@@ -1003,10 +1043,6 @@ function presentation() {
   const poste = g => D.postes.find(p => p.groupe === g) || {ha: 0, tc: 0};
   const pc = (x, t) => `${f0(100 * x / t)} %`;
   const auc = AUC, hors = 100 * (1 - D.artif_au.ha / ARTIF.ha);
-  $('#limHors').textContent = `${f0(hors)} % de l'artificialisation 2019-2022 a eu lieu ailleurs`;
-  $('#sc1').textContent = `${f0(sic.stock_2022)} tC`; $('#sc1b').textContent = `en 2022, soit ${F2.format(sic.stock_2022 / sic.surf_ha)} tC/ha`;
-  $('#sc2').textContent = `${sg(sic.stock_2022 - sic.stock_2019)} tC`; $('#sc2b').textContent = `${f1(ARTIF.ha)} ha artificialisés en trois ans`;
-  $('#sc3').textContent = TAUX3.map(t => dec(scenario(auc, t).bilan)).join(' · ') + ' tC';
   $('#ctxChiffres').innerHTML = [
     [f0(C.length), 'communes'], [`${f0(sic.surf_ha)} ha`, 'de territoire'],
     [pc(poste('Cultures').ha, tot[0]), 'de cultures en 2022'], [pc(poste('Forêts').ha, tot[0]), 'de forêts en 2022'],
@@ -1036,7 +1072,7 @@ function presentation() {
   // 5. scénarios
   const [a50, a70, a100] = TAUX3.map(t => scenario(auc, t));
   $('#m5n').textContent = `${dec(a50.bilan)} · ${dec(a70.bilan)} · ${dec(a100.bilan)} tC`;
-  $('#m5t').textContent = 'en 2031 si les zones à urbaniser sont imperméabilisées à 50, 70 ou 100 %';
+  $('#m5t').textContent = 'en 2031 à 50, 70 ou 100 % imperméabilisé (gain potentiel à 50 %)';
   $('#m5p').textContent = `Ces zones comptent ${f1(a70.art)} ha non artificialisés, qui stockent ${f0(a70.na)} tC. Au-delà de ${f0(a70.seuil)} % d'imperméabilisation, le bilan devient négatif : ${pct(a70.pct)} du stock à 70 %, ${pct(a100.pct)} à 100 %. Le gain à 50 % est un potentiel : il suppose des espaces verts arborés, sur des sols préservés, et des décennies.`;
   // 6. bois et concentration
   const parCom = {};
