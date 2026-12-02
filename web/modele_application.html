@@ -8,7 +8,7 @@
 <style>
 /* VOICE travail : application de diffusion pour élus et techniciens, dans l'esprit des tableaux de bord QGIS Dashboard
    IDEA un tableau de bord en tuiles posé sur la carte du territoire : bandeau institutionnel, onglets, filtres, tuiles
-   PICTURE la carte MapLibre (Plan IGN ou orthophoto) dont le curseur de taux recolore les zones AU
+   PICTURE la carte MapLibre (orthophoto 2022 ou Plan IGN) dont le curseur de taux recolore les zones AU
    COLOUR fond gris chaud, tuiles blanches, bandeau brun terre, perte orange brûlé, gain bleu
    TYPE système (Segoe UI / Inter), chiffres en tabulaire
    LAYOUT bandeau, onglets, barre de réglages, puis carte plein cadre ou grille de tuiles 12 colonnes */
@@ -330,7 +330,7 @@ dl div.fort dd{color:var(--perte)}
       <div class="choix" id="choix">
         <div class="cm"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Fond de carte</button>
           <div class="flot" id="menuF" hidden>
-            <label><input type="radio" name="fond" value="ortho" checked>Photographies aériennes</label>
+            <label><input type="radio" name="fond" value="ortho" checked>Photographies aériennes 2022</label>
             <label><input type="radio" name="fond" value="plan">Plan IGN</label>
             <label><input type="radio" name="fond" value="aucun">Aucun</label>
           </div></div>
@@ -433,7 +433,7 @@ dl div.fort dd{color:var(--perte)}
   <table><thead><tr><th>Élément</th><th>Producteur</th><th>Droits et conditions</th></tr></thead><tbody>
     <tr><td>OCS GE 2019 et 2022, différentiel 2019-2022</td><td>IGN</td><td>© IGN, Licence Ouverte Etalab 2.0</td></tr>
     <tr><td>Limites communales (BD TOPO)</td><td>IGN</td><td>© IGN, Licence Ouverte Etalab 2.0</td></tr>
-    <tr><td>Fonds de carte : Plan IGN, orthophotographie</td><td>IGN, Géoplateforme</td><td>© IGN</td></tr>
+    <tr><td>Fonds de carte : Plan IGN, photographies aériennes de juillet 2022 (BD ORTHO)</td><td>IGN, Géoplateforme</td><td>© IGN</td></tr>
     <tr><td>Stocks de référence de carbone (ALDO)</td><td>ADEME</td><td>© ADEME</td></tr>
     <tr><td>Table de correspondance OCS GE → postes ALDO</td><td>Projet CartoMUSE (Andrianjara et al., 2025)</td><td>© auteurs du projet CartoMUSE</td></tr>
     <tr><td>Zonage des PLU</td><td>Géoportail de l'urbanisme (communes du Sicoval)</td><td>Extraction d'octobre 2026 fournie pour le défi</td></tr>
@@ -530,7 +530,7 @@ function creerCarte() {
     attributionControl: {compact: true, customAttribution: 'Données © IGN, © ADEME · © 2026 Groupe E · <a href="https://maplibre.org/" target="_blank" rel="noopener">© MapLibre</a>'},
     style: {version: 8, sources: {
       plan: {type: 'raster', tiles: [WMTS('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png')], tileSize: 256, maxzoom: 19, attribution: '© IGN Géoplateforme'},
-      ortho: {type: 'raster', tiles: [WMTS('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg')], tileSize: 256, maxzoom: 19, attribution: '© IGN Géoplateforme'}},
+      ortho: {type: 'raster', tiles: [WMTS('ORTHOIMAGERY.ORTHOPHOTOS2022', 'image/jpeg')], tileSize: 256, minzoom: 6, maxzoom: 19, attribution: '© IGN Géoplateforme'}},
       layers: [{id: 'fond', type: 'background', paint: {'background-color': '#f3efe9'}},
         {id: 'plan', type: 'raster', source: 'plan', layout: {visibility: 'none'}, paint: {'raster-saturation': -0.7, 'raster-opacity': 0.85}},
         {id: 'ortho', type: 'raster', source: 'ortho'}]}
