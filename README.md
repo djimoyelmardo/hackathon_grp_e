@@ -1,5 +1,7 @@
 # Carbone des sols du Sicoval : 2019, 2022 et scénarios 2031
 
+### 🌍 [Ouvrir l'application en ligne](https://djimoyelmardo.github.io/hackathon_grp_e/)
+
 Travail du **groupe E** au hackathon Géodatalab 2026, pour le défi de l'AUAT (agence d'urbanisme et
 d'aménagement Toulouse aire métropolitaine) : cartographier les stocks de carbone des sols du Sicoval
 (36 communes) à une échelle infracommunale, mesurer leur évolution et simuler l'artificialisation des
@@ -7,13 +9,13 @@ zones à urbaniser (zones AU) des PLU.
 
 ## Voir l'application
 
-**En ligne : https://djimoyelmardo.github.io/hackathon_grp_e/**
+En ligne : https://djimoyelmardo.github.io/hackathon_grp_e/
 
 Hors ligne : télécharger le dépôt, puis ouvrir `web/index.html` dans un navigateur. Aucune installation n'est
 nécessaire ; une connexion internet sert seulement aux fonds de carte de l'IGN.
 
 - **Présentation** : contexte, méthodologie (processus et usage de l’IA), résultats reliés à la carte.
-- **Carte interactive** : stocks, densités, variations, bilan simulé de chaque zone AU.
+- **Carte interactive** : stocks, densités, variations, bilan simulé de chaque zone AU, en une ou plusieurs couches.
 - **Stocks 2022, Évolution 2019-2022, Scénarios 2031** : tableaux de bord filtrables par commune, avec une
   fiche PDF par zone AU.
 
