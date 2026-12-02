@@ -12,9 +12,10 @@ zones à urbaniser (zones AU) des PLU.
 Hors ligne : télécharger le dépôt, puis ouvrir `web/index.html` dans un navigateur. Aucune installation n'est
 nécessaire ; une connexion internet sert seulement aux fonds de carte de l'IGN.
 
-- **Présentation** : contexte, méthodologie, messages clés.
+- **Présentation** : contexte, méthodologie (processus et usage de l’IA), résultats reliés à la carte.
 - **Carte interactive** : stocks, densités, variations, bilan simulé de chaque zone AU.
-- **Résultats** : tableau de bord relié à la carte, filtrable par commune, avec une fiche PDF par zone AU.
+- **Stocks 2022, Évolution 2019-2022, Scénarios 2031** : tableaux de bord filtrables par commune, avec une
+  fiche PDF par zone AU.
 
 ## Résultats principaux
 
@@ -72,6 +73,9 @@ $q = "C:\Program Files\QGIS 3.44.13\bin\python-qgis-ltr.bat"
 ```
 
 ## Crédits
+
+Réalisé avec l’assistance de l’IA Claude (Anthropic) pour les scripts, l’application et la rédaction ; la
+méthode, les choix et la responsabilité des résultats sont ceux du groupe.
 
 © 2026 Groupe E, hackathon Géodatalab. Ce n'est pas une publication de l'AUAT ni du Sicoval.
 
