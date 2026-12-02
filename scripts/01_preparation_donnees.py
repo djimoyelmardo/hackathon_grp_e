@@ -29,6 +29,8 @@
 #        moins de 1 m² : statut artefact_geometrie (exclues des scénarios).
 #   v1.3 02/12/2026 : contrôles « règlement absent » et « chapitre du règlement incohérent
 #        avec le libellé » (champ nomfic, ancre namedest).
+#   v1.4 02/12/2026 : à défaut du classeur complet, lecture de l'extrait limité au Sicoval
+#        (Tables_corres_OCSGE_sicoval.xlsx) diffusé sur GitHub.
 # ------------------------- fin de l'historique ---------------
 import os
 import sys
@@ -45,6 +47,8 @@ DATA = os.path.join(RACINE, r"donnees\DATA")
 EXTERNES = os.path.join(RACINE, r"donnees\externes")
 SORTIE = os.path.join(RACINE, r"resultats\carbone_sicoval.gpkg")
 EXCEL = os.path.join(DATA, "Tables_corres_OCSGE.xlsx")
+if not os.path.exists(EXCEL):   # dépôt GitHub : extrait limité au Sicoval, mêmes valeurs
+    EXCEL = os.path.join(DATA, "Tables_corres_OCSGE_sicoval.xlsx")
 SIREN_SICOVAL = 243100633
 CRS = QgsCoordinateReferenceSystem("EPSG:2154")
 GROUPES_PRAIRIES = {"17": "estives_landes", "18": "prairie_permanente",

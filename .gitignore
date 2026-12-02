@@ -1,7 +1,13 @@
-# Dépôt PUBLIC : seul le travail du groupe est versionné.
+# Dépôt PUBLIC : travail du groupe et données sources rediffusables.
 
-# Données fournies pour le défi (IGN, ADEME, CD31, PLU) et consignes
-/donnees/
+# Données : ni notices PDF (droits réservés), ni classeur d'origine (chemins internes de l'AUAT,
+# noms de personnes), remplacé par Tables_corres_OCSGE_sicoval.xlsx
+/donnees/docs/
+/donnees/DATA/Tables_corres_OCSGE.xlsx
+/donnees/**/*.qmd
+/donnees/**/*.aux.xml
+
+# Consignes du défi
 /ai/
 /parametres/
 /captures_ecran/

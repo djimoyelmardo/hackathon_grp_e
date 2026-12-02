@@ -54,14 +54,15 @@ les zones AU sont simulées ; les bilans sont des variations potentielles à l'�
 | Dossier | Contenu |
 |---|---|
 | `web/` | application (page, données GeoJSON, fiches des zones AU, MapLibre GL JS) |
+| `donnees/` | données sources limitées au Sicoval ([liste, producteurs et licences](donnees/README.md)) |
 | `scripts/` | chaîne de traitement PyQGIS, numérotée dans l'ordre d'exécution |
 | `resultats/` | couches de résultats légères (densités communales, scénarios des zones AU) et styles QGIS |
 
-Les données sources et les GeoPackage les plus lourds ne sont pas versionnés.
+Les GeoPackage de résultats les plus lourds ne sont pas versionnés : les scripts les recréent.
 
 ## Refaire les calculs
 
-Windows, QGIS 3.44 LTR. Les chemins sont en constantes en tête des scripts.
+Windows, QGIS 3.44 LTR. Les chemins sont en constantes en tête des scripts : adapter `RACINE` au dossier du dépôt.
 
 ```powershell
 $q = "C:\Program Files\QGIS 3.44.13\bin\python-qgis-ltr.bat"
