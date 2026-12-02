@@ -7,7 +7,9 @@ zones à urbaniser (zones AU) des PLU.
 
 ## Voir l'application
 
-Télécharger le dépôt, puis ouvrir `web/index.html` dans un navigateur. Aucune installation n'est
+**En ligne : https://djimoyelmardo.github.io/hackathon_grp_e/**
+
+Hors ligne : télécharger le dépôt, puis ouvrir `web/index.html` dans un navigateur. Aucune installation n'est
 nécessaire ; une connexion internet sert seulement aux fonds de carte de l'IGN.
 
 - **Présentation** : contexte, méthodologie, messages clés.
