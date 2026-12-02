@@ -875,7 +875,7 @@ function evolution() {
   $('#e2v').textContent = `${f1(ha)} ha`;
   $('#e2d').textContent = `${f1(ha / AN_OBS)} ha/an ; ${dec(va)} tC${ha >= 0.5 ? `, soit ${sg(va / ha)} tC par hectare artificialisé` : ''}`;
   $('#e3v').textContent = `${dec(valE('evolution_artificiel'))} tC`;
-  $('#e3d').textContent = `espaces verts devenus imperméables, pour l'essentiel${cs ? '' : ` ; ${f1(effet('evolution_artificiel').ha)} ha ont changé`}`;
+  $('#e3d').textContent = cs ? 'solde entre espaces verts imperméabilisés et sols redevenus végétalisés' : '51,0 ha d'espaces verts imperméabilisés ; 19,5 ha ont fait le chemin inverse';
   $('#e4v').textContent = `${F2.format(s22 / surf)} tC/ha`;
   $('#e4d').textContent = `${F2.format(s19 / surf)} tC/ha en 2019, soit ${p2((s22 - s19) / surf)}`;
   const zs = zonesF(), z19 = zs.reduce((a, z) => a + z.s19, 0), z22 = zs.reduce((a, z) => a + z.s22, 0);
