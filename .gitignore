@@ -1,0 +1,43 @@
+# Dépôt PUBLIC : seul le travail du groupe est versionné.
+
+# Données fournies pour le défi (IGN, ADEME, CD31, PLU) et consignes
+/donnees/
+/ai/
+/parametres/
+/captures_ecran/
+/exemple_dashbord/
+/*.txt
+/*.docx
+/*.qgz
+
+# Sauvegardes locales : l'historique Git les remplace
+/old/
+
+# Résultats trop lourds pour GitHub (limite de 100 Mo par fichier) : refaits par les scripts
+/resultats/carbone_sicoval.gpkg
+/resultats/sicoval_carb_sols_2019-2022/sicoval_carbone_sols_2019_2022.gpkg
+
+# Livrables encore établis avec la première méthode (litière, RPG) : à ajouter une fois mis à jour
+/docs/
+/infographie/
+/cartes/
+
+# Ancien tableau de bord, remplacé par web/index.html
+/scripts/11_export_web.py
+/web/modele_tableau_de_bord.html
+/web/tableau_de_bord_carbone_sicoval.html
+
+# Fichiers de travail
+/web/apercu.html
+/web/donnees_apercu.js
+/web/logos/87_111_Geodatalab-500px-1.png
+/web/logos/auat_carre.jpg
+/web/logos/sicoval.png
+/web/logos/sicoval_fonce.png
+__pycache__/
+*.pyc
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+*.tmp
+~$*
