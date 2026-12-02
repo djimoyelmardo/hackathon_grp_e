@@ -16,6 +16,8 @@ nécessaire ; une connexion internet sert seulement aux fonds de carte de l'IGN.
 
 - **Présentation** : contexte, méthodologie (processus et usage de l’IA), résultats reliés à la carte.
 - **Carte interactive** : stocks, densités, variations, bilan simulé de chaque zone AU, en une ou plusieurs couches.
+  Le bouton « Comparer 2019 et 2022 » fait glisser les photographies aériennes et l'occupation du sol
+  avant / après ([lien direct](https://djimoyelmardo.github.io/hackathon_grp_e/#comparaison)).
 - **Stocks 2022, Évolution 2019-2022, Scénarios 2031** : tableaux de bord filtrables par commune, avec une
   fiche PDF par zone AU.
 

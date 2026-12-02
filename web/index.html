@@ -99,6 +99,9 @@ tr.choisie{background:var(--sel)!important;box-shadow:inset 3px 0 0 var(--perte)
 .msg .n{font-size:clamp(24px,2.1vw,32px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--a,var(--terre))}
 .msg .n{padding-right:20px}.msg h2{margin-top:4px}
 .msg p{font-size:13.5px!important;color:var(--ink)}
+.msg .dec{display:flex;gap:8px;align-items:flex-start;margin:2px 0 12px;padding:8px 10px;border-radius:8px;background:var(--zebre);font-size:13.5px;line-height:1.35}
+.msg .dec svg{flex:none;width:17px;height:17px;margin-top:1px;color:var(--a)}
+.panneau .msg:last-child{grid-column:span 12}
 .aller{align-self:flex-start;margin-top:auto;border:1px solid var(--rule);background:var(--tuile);border-radius:8px;padding:5px 11px;cursor:pointer;font-size:13px;font-weight:600;color:var(--terre)}
 .aller:hover{background:var(--zebre)}
 .suite{grid-column:span 12;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -146,6 +149,25 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .flot{position:absolute;background:var(--flot);border:1px solid var(--rule);border-radius:10px;box-shadow:0 2px 10px rgba(40,25,10,.12);font-size:13px}
 .choix{position:absolute;z-index:6;top:10px;left:52px;display:flex;gap:8px}
 .cm{position:relative}
+.choix{flex-wrap:wrap;max-width:calc(100% - 62px)}
+#btnCmp{display:flex;align-items:center;gap:7px;min-height:34px;padding:5px 11px;background:var(--flot);border:1px solid var(--rule);border-radius:9px;box-shadow:0 2px 10px rgba(40,25,10,.12);font-size:13px;font-weight:600;cursor:pointer;color:inherit}
+#btnCmp svg{width:17px;height:17px}#btnCmp[aria-pressed=true]{background:var(--brun);color:#fff}
+/* comparaison 2019 | 2022 : la carte de 2019 est posée sur celle de 2022 et découpée à la position du curseur */
+#mapA{position:absolute!important;inset:0;pointer-events:none}
+.glisse{position:absolute;z-index:3;top:0;bottom:0;width:44px;margin-left:-22px;padding:0;border:0;background:none;cursor:ew-resize;touch-action:none}
+.glisse::before{content:"";position:absolute;top:0;bottom:0;left:20px;width:4px;background:#fff;box-shadow:0 0 5px rgba(0,0,0,.55)}
+.glisse i{position:absolute;top:50%;left:2px;width:40px;height:40px;margin-top:-20px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#3a2617;box-shadow:0 1px 7px rgba(0,0,0,.5)}
+.glisse i svg{width:22px;height:22px}
+.glisse:focus-visible{outline:0}.glisse:focus-visible i{outline:3px solid var(--perte)}
+.glisse span{position:absolute;top:58px;padding:3px 10px;border-radius:7px;background:rgba(30,20,10,.82);color:#fff;font-size:15px;font-weight:700}
+.glisse .g{right:30px}.glisse .d{left:30px}
+.exemples{z-index:4;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px;max-width:min(460px,calc(100% - 20px))}
+.exemples button{flex:none;min-width:34px;height:34px;border:1px solid var(--rule);border-radius:8px;background:var(--tuile);color:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.exemples div{padding:0 6px;line-height:1.3;text-align:center}
+.carte{container-type:inline-size}.legende{z-index:4}
+@container (max-width:1000px){.exemples{left:auto;right:10px;bottom:84px;transform:none}}
+@container (max-width:640px){.exemples{left:10px;right:10px;top:122px;bottom:auto;max-width:none;justify-content:space-between;font-size:12px}.glisse span{top:186px}}
+.glisse[hidden],.exemples[hidden],#mapA[hidden]{display:none}
 .cm>button{display:flex;align-items:center;gap:7px;min-height:34px;padding:5px 11px;background:var(--flot);border:1px solid var(--rule);border-radius:9px;box-shadow:0 2px 10px rgba(40,25,10,.12);font-size:13px;font-weight:600;cursor:pointer}
 .cm>button svg{width:17px;height:17px}
 .cm>button::after{content:"";border:4.5px solid transparent;border-top-color:currentColor;transform:translateY(2px)}
@@ -236,7 +258,7 @@ dl div.fort dd{color:var(--perte)}
 @media(max-width:1100px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}.c6{grid-column:span 12}
   .res{grid-template-columns:minmax(0,1fr)}.res .carte{height:58svh;min-height:380px}.panneau{height:auto;overflow:visible}
   .etapes{grid-template-columns:minmax(0,1fr);gap:16px}.etape:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;margin:0 0 0 -7px;border:7px solid transparent;border-top:10px solid var(--mute)}}
-@media(max-width:700px){.panneau .c3{grid-column:span 12}.chiffres,.ia3{grid-template-columns:minmax(0,1fr)}.ia3>div:not(:last-child)::after{right:50%;top:auto;bottom:-24px;margin:0 -8px 0 0;border:8px solid transparent;border-top:12px solid var(--mute)}.bandeau{grid-template-columns:minmax(0,1fr)}.bandeau .droite,.bandeau .orga{display:none}.c3{grid-column:span 12}.choix{left:48px;gap:5px}.cm{position:static}.cm>button{padding:5px 8px}.legende{max-width:190px;max-height:38%;font-size:11.5px}.carte{height:70svh}.info{top:auto;height:55%}}
+@media(max-width:700px){.panneau .c3,.panneau .msg{grid-column:span 12}.chiffres,.ia3{grid-template-columns:minmax(0,1fr)}.ia3>div:not(:last-child)::after{right:50%;top:auto;bottom:-24px;margin:0 -8px 0 0;border:8px solid transparent;border-top:12px solid var(--mute)}.bandeau{grid-template-columns:minmax(0,1fr)}.bandeau .droite,.bandeau .orga{display:none}.c3{grid-column:span 12}.choix{left:48px;gap:5px}.cm{position:static}.cm>button{padding:5px 8px}.legende{max-width:190px;max-height:38%;font-size:11.5px}.carte{height:70svh}.info{top:auto;height:55%}}
 </style>
 </head>
 <body>
@@ -325,11 +347,11 @@ dl div.fort dd{color:var(--perte)}
       <div class="choix" id="choix">
         <div class="cm"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Fond de carte</button>
           <div class="flot" id="menuF" hidden>
-            <label><input type="radio" name="fond" value="ortho" checked>Photographies aériennes 2022</label>
+            <label><input type="radio" name="fond" value="ortho" checked><span id="libO">Photographies aériennes 2022</span></label>
             <label><input type="radio" name="fond" value="plan">Plan IGN</label>
             <label><input type="radio" name="fond" value="aucun">Aucun</label>
           </div></div>
-        <div class="cm"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8.5 12 14l10-5.5zM2 13l10 5.5L22 13M2 17.2l10 5.3 10-5.3"/></svg>Couches<span class="nb" id="nbC">1</span></button>
+        <div class="cm" id="cmC"><button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 8.5 12 14l10-5.5zM2 13l10 5.5L22 13M2 17.2l10 5.3 10-5.3"/></svg>Couches<span class="nb" id="nbC">1</span></button>
           <div class="flot" id="menuC" hidden>
             <label><input type="checkbox" value="stock">Stock 2022 (carreaux)</label>
             <label><input type="checkbox" value="dens">Densité 2022 (communes)</label>
@@ -341,7 +363,10 @@ dl div.fort dd{color:var(--perte)}
               <label><input type="radio" name="style" value="evo" checked>Évolution</label>
               <label><input type="radio" name="style" value="gp">Gain et perte</label></div>
           </div></div>
+        <button type="button" id="btnCmp" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span>Comparer 2019 et 2022</span></button>
       </div>
+      <div class="glisse" id="glisse" role="slider" tabindex="0" aria-label="Limite entre 2019 (à gauche) et 2022 (à droite)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><span class="g">2019</span><span class="d">2022</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></i></div>
+      <div class="flot exemples" id="exemples" hidden><button type="button" data-pas="-1" aria-label="Exemple précédent">‹</button><div id="exT" aria-live="polite"></div><button type="button" data-pas="1" aria-label="Exemple suivant">›</button></div>
       <div class="flot legende" id="legende"></div>
       <div class="flot lecture" id="lecture"></div>
       <div class="flot info" id="info" hidden></div>
@@ -363,12 +388,11 @@ dl div.fort dd{color:var(--perte)}
     </nav>
     <div id="slot-panneau">
   <section class="sousvue grille pres" id="r-cles" hidden>
-    <div class="tuile c4 msg" style="--a:var(--terre)"><div class="n" id="m1n"></div><h2 id="m1t"></h2><p id="m1p"></p><button class="aller" data-aller="stocks">Explorer les stocks →</button></div>
-    <div class="tuile c4 msg" style="--a:var(--bois)"><div class="n" id="m2n"></div><h2 id="m2t"></h2><p id="m2p"></p><button class="aller" data-aller="stocks">Explorer les stocks →</button></div>
-    <div class="tuile c4 msg" style="--a:#5f6b73"><div class="n" id="m3n"></div><h2 id="m3t"></h2><p id="m3p"></p><button class="aller" data-aller="stocks">Comparer aux chiffres d'ALDO →</button></div>
-    <div class="tuile c4 msg" style="--a:var(--perte)"><div class="n" id="m4n"></div><h2 id="m4t"></h2><p id="m4p"></p><button class="aller" data-aller="evolution">Explorer l'évolution →</button></div>
-    <div class="tuile c4 msg" style="--a:var(--perte)"><div class="n" id="m5n"></div><h2 id="m5t"></h2><p id="m5p"></p><button class="aller" data-aller="synthese">Explorer les scénarios →</button></div>
-    <div class="tuile c4 msg" style="--a:var(--fonce)"><div class="n" id="m6n"></div><h2 id="m6t"></h2><p id="m6p"></p><button class="aller" id="m6b" data-aller="synthese">Voir ces zones →</button></div>
+    <div class="tuile c6 msg" style="--a:var(--terre)"><div class="n" id="m1n"></div><h2 id="m1t"></h2><p id="m1p"></p><div class="dec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span><b>Protéger</b> les sols les plus riches dans les PLU</span></div><button class="aller" data-aller="stocks">Explorer les stocks →</button></div>
+    <div class="tuile c6 msg" style="--a:var(--perte)"><div class="n" id="m2n"></div><h2 id="m2t"></h2><p id="m2p"></p><div class="dec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span><b>Artificialiser moins</b> d'hectares</span></div><button class="aller" data-aller="carte" data-cmp>Voir l'avant / après sur la carte →</button></div>
+    <div class="tuile c4 msg" style="--a:var(--fonce)"><div class="n" id="m3n"></div><h2 id="m3t"></h2><p id="m3p"></p><div class="dec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span><b>Limiter</b> la part imperméabilisée dans le règlement des PLU</span></div><button class="aller" data-aller="synthese">Tester un taux →</button></div>
+    <div class="tuile c4 msg" style="--a:var(--perte)"><div class="n" id="m4n"></div><h2 id="m4t"></h2><p id="m4p"></p><div class="dec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span><b>Revoir en premier</b> le projet de ces deux zones</span></div><button class="aller" id="m4b" data-aller="synthese">Voir ces zones →</button></div>
+    <div class="tuile c4 msg" style="--a:var(--bois)"><div class="n" id="m5n"></div><h2 id="m5t"></h2><p id="m5p"></p><div class="dec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span><b>Conserver les bois</b> des zones à urbaniser</span></div><button class="aller" data-aller="synthese">Explorer les scénarios →</button></div>
   </section>
   <section class="sousvue grille" id="r-synthese" hidden>
     <div class="intert">Bilan du scénario <small id="scT"></small></div>
@@ -428,9 +452,11 @@ dl div.fort dd{color:var(--perte)}
   <table><thead><tr><th>Élément</th><th>Producteur</th><th>Droits et conditions</th></tr></thead><tbody>
     <tr><td>OCS GE 2019 et 2022, différentiel 2019-2022</td><td>IGN</td><td>© IGN, Licence Ouverte Etalab 2.0</td></tr>
     <tr><td>Limites communales (BD TOPO)</td><td>IGN</td><td>© IGN, Licence Ouverte Etalab 2.0</td></tr>
-    <tr><td>Fonds de carte : Plan IGN, photographies aériennes de juillet 2022 (BD ORTHO)</td><td>IGN, Géoplateforme</td><td>© IGN</td></tr>
+    <tr><td>Fonds de carte : Plan IGN, photographies aériennes de l'été 2019 et de juillet 2022 (BD ORTHO)</td><td>IGN, Géoplateforme</td><td>© IGN</td></tr>
     <tr><td>Stocks de référence de carbone (ALDO)</td><td>ADEME</td><td>© ADEME</td></tr>
     <tr><td>Table de correspondance OCS GE → postes ALDO</td><td>Projet CartoMUSE (Andrianjara et al., 2025)</td><td>© auteurs du projet CartoMUSE</td></tr>
+    <tr><td>Émissions du territoire en 2015 (335 000 tCO₂e)</td><td><a class="lien" href="https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/avis_mrae_2019ao53.pdf" target="_blank" rel="noopener">Avis de la MRAe Occitanie sur le PCAET du Sicoval, 2019</a></td><td>Donnée citée</td></tr>
+    <tr><td>Empreinte carbone par personne en 2024 (8,2 tCO₂e)</td><td><a class="lien" href="https://www.statistiques.developpement-durable.gouv.fr/lempreinte-carbone-de-la-france-de-1990-2024" target="_blank" rel="noopener">SDES</a></td><td>Donnée citée</td></tr>
     <tr><td>Zonage des PLU</td><td>Géoportail de l'urbanisme (communes du Sicoval)</td><td>Extraction d'octobre 2026 fournie pour le défi</td></tr>
     <tr><td>Intelligence artificielle : assistance à l'écriture des scripts, de l'application et des textes</td><td>Claude (Anthropic)</td><td>Outil d'assistance ; la méthode, les choix et la responsabilité des résultats sont ceux du groupe E</td></tr>
     <tr><td>Bibliothèque cartographique MapLibre GL JS 4.7.1</td><td>MapLibre</td><td>© contributeurs MapLibre, licence BSD 3-Clause</td></tr>
@@ -454,7 +480,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const dec = v => Math.abs(v) < 0.5 ? '0' : sg(v);
 const cls = v => v < -0.5 ? 'neg' : v > 0.5 ? 'pos' : '';
 const ST = {ouverte: 'ouverte', fermee_selon_reglement: "fermée (règlement)", a_verifier: 'à vérifier', variante_U_servitude_projet: 'zone U « AU » (variante)'};
-const S = {taux: 70, per: 'auc', coms: new Set(), vue: 'pres-contexte', sous: 'stocks', couches: new Set(['scen']), fond: 'ortho', style: 'evo', sel: null, app: 'clair'};
+const S = {taux: 70, per: 'auc', coms: new Set(), vue: 'pres-contexte', sous: 'stocks', couches: new Set(['scen']), fond: 'ortho', style: 'evo', sel: null, app: 'clair', cmp: false, x: 50, ex: -1};
 const DASH = ['stocks', 'evolution', 'synthese'];   /* tableaux de bord en pleine largeur */
 const VUES = ['pres-contexte', 'pres-methode', 'pres-resultats', 'carte', ...DASH];
 const cote = () => S.vue === 'pres-resultats';        /* carte et tableau de bord côte à côte */
@@ -503,6 +529,12 @@ const STYLES = {
     l: ['perte de plus de 300', 'perte de 100 à 300', 'perte de 25 à 100', 'perte de moins de 25', 'pas de changement', 'gain de moins de 25', 'gain de 25 à 100', 'gain de plus de 100']},
   gp: {t: 'Gain et perte', c: [[-0.05, '#d7191c'], [0.05, '#d9d9d9'], [Infinity, '#1a9641']], l: ['perte de carbone', 'pas de changement', 'gain de carbone']}};
 const EFFETS = {artificialisation: ['#b35806', 'Artificialisation'], evolution_artificiel: ['#e08214', "Évolution au sein de l'artificialisé"], autre_changement: ['#8073ac', 'Autre changement agricole ou naturel'], renaturation: ['#2166ac', 'Renaturation']};
+/* occupation du sol des morceaux modifiés, pour la comparaison 2019 | 2022 */
+const OCC = {'Cultures': '#f6d55c', 'Prairies': '#a6d854', 'Forêts': '#1b7837', 'Vergers et vignes': '#b07cc6', 'Artificiel arboré': '#2a9d8f', 'Artificiel enherbé ou arbustif': '#a8e6cf', 'Artificiel imperméabilisé': '#e31a1c'};
+const exprOcc = k => ['match', ['get', k], ...Object.entries(OCC).flat(), '#999'];
+const couchesOcc = (k, o) => [
+  {id: 'cmp', type: 'fill', source: 'chg', layout: {visibility: o}, paint: {'fill-color': exprOcc(k), 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11, 0.95, 14, 0.5, 16, 0.22]}},
+  {id: 'cmp-l', type: 'line', source: 'chg', layout: {visibility: o}, paint: {'line-color': exprOcc(k), 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.8, 14, 2.5, 17, 4]}}];
 const classe = (v, t) => t.find(([s]) => v < s)[1];
 const stepExpr = (get, t) => { const e = ['step', get, t[0][1]]; for (let i = 0; i < t.length - 1; i++) e.push(t[i][0], t[i + 1][1]); return e; };
 const exprBilan = () => ['/', ['+', ['*', ['get', 'b0'], 100 - S.taux], ['*', ['get', 'b100'], S.taux]], 100];
@@ -510,7 +542,7 @@ const perFiltre = () => S.per === 'u' ? ['has', 'id'] : S.per === 'ouv' ? ['all'
 
 /* ---------------- carte ---------------- */
 const WMTS = (l, f) => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=${f}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
-let map = null, carteOk = false;
+let map = null, carteOk = false, mapA = null;   /* mapA : carte de 2019, créée à la première comparaison */
 /* marges de cadrage adaptées à la largeur de la carte (légende à gauche, fiche à droite) */
 function marges(fiche) {
   const el = $('#cadre-carte'), W = el.clientWidth || 1000, H = el.clientHeight || 600;
@@ -545,6 +577,7 @@ function creerCarte() {
     map.addLayer({id: 'car-stock', type: 'fill', source: 'car', paint: {'fill-color': stepExpr(['get', 's'], C_STOCK), 'fill-opacity': 0.72}});
     map.addLayer({id: 'car-evol', type: 'fill', source: 'car', paint: {'fill-color': stepExpr(['get', 'v'], C_EVOL), 'fill-opacity': ['case', ['<', ['abs', ['get', 'v']], 1], 0.1, 0.85]}});
     map.addLayer({id: 'chg', type: 'fill', source: 'chg', paint: {'fill-color': ['match', ['get', 'e'], ...Object.entries(EFFETS).flatMap(([k, [c]]) => [k, c]), '#999'], 'fill-opacity': 0.9, 'fill-outline-color': ['step', ['zoom'], 'rgba(0,0,0,0)', 13, '#3a2617']}});
+    couchesOcc('g22', 'none').forEach(l => map.addLayer(l));
     map.addLayer({id: 'com-fill', type: 'fill', source: 'com', paint: {'fill-color': '#000', 'fill-opacity': 0}});
     map.addLayer({id: 'com-line', type: 'line', source: 'com', paint: {'line-color': '#3a2617', 'line-width': 0.8, 'line-opacity': 0.55}});
     map.addLayer({id: 'com-sel', type: 'line', source: 'com', filter: ['==', ['get', 'insee'], ''], paint: {'line-color': '#3a2617', 'line-width': 3}});
@@ -555,6 +588,7 @@ function creerCarte() {
     map.addLayer({id: 'zon-cer', type: 'circle', source: 'pts', paint: {'circle-stroke-color': '#fff', 'circle-stroke-width': 1, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.92, 13.5, 0], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 12, 1, 13.5, 0]}});
     carteOk = true;
     peindreCarte();
+    if (S.cmp) comparer(true);
     for (const l of ['zon-fill', 'zon-cer', 'com-fill']) {
       map.on('mouseenter', l, () => { map.getCanvas().style.cursor = 'pointer'; });
       map.on('mouseleave', l, () => { map.getCanvas().style.cursor = ''; });
@@ -574,12 +608,71 @@ function creerCarte() {
     else if (S.coms.size) cadrerComs();
   });
 }
+/* ---------------- comparaison 2019 | 2022 par glissement ---------------- */
+const pip = (p, anneau) => { let d = false; for (let i = 0, j = anneau.length - 1; i < anneau.length; j = i++) { const [a, b] = anneau[i], [c, e] = anneau[j]; if ((b > p[1]) !== (e > p[1]) && p[0] < (c - a) * (p[1] - b) / (e - b) + a) d = !d; } return d; };
+const polys = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+function emprise(g) { const b = new maplibregl.LngLatBounds(); polys(g).forEach(p => p[0].forEach(c => b.extend(c))); return b; }
+/* exemples : les sols agricoles ou naturels devenus artificiels qui ont perdu le plus de carbone */
+const EX = D.changements.features.filter(f => f.properties.e === 'artificialisation').sort((a, b) => a.properties.d - b.properties.d).slice(0, 8);
+function exemple(pas) {
+  S.ex = (S.ex + pas + EX.length) % EX.length;
+  const f = EX[S.ex], p = f.properties, b = emprise(f.geometry), c = b.getCenter();
+  const com = D.communes.features.find(k => polys(k.geometry).some(a => pip([c.lng, c.lat], a[0])));
+  $('#exT').innerHTML = `<b>${com ? esc(com.properties.nom) : 'Exemple'}</b> (${S.ex + 1}/${EX.length})<br>${esc(p.g19)} → ${esc(p.g22.toLowerCase())}, ${f1(+p.ha)} ha : ${sg(+p.d)} tC`;
+  const m = Math.min(130, $('#cadre-carte').clientWidth * 0.18);
+  map.fitBounds(b, {padding: {top: 90, bottom: 90, left: m, right: m}, maxZoom: 16.5, duration: 900});
+  placerX(50);
+}
+function placerX(x) {
+  S.x = Math.min(98, Math.max(2, x));
+  $('#glisse').style.left = S.x + '%'; $('#glisse').setAttribute('aria-valuenow', Math.round(S.x));
+  if (mapA) mapA.getContainer().style.clipPath = `inset(0 ${100 - S.x}% 0 0)`;
+}
+function suivre() { mapA.jumpTo({center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch()}); }
+function creerCarteA() {
+  const d = document.createElement('div'); d.id = 'mapA';
+  map.getContainer().insertBefore(d, map.getContainer().querySelector('.maplibregl-control-container'));   /* sous les boutons de zoom */
+  const src = map.getStyle().sources;
+  mapA = new maplibregl.Map({container: d, interactive: false, attributionControl: false, maxZoom: 18, center: map.getCenter(), zoom: map.getZoom(),
+    style: {version: 8, sources: {plan: src.plan, ortho: {...src.ortho, tiles: [WMTS('ORTHOIMAGERY.ORTHOPHOTOS2019', 'image/jpeg')]},
+      chg: {type: 'geojson', data: D.changements}, com: {type: 'geojson', data: D.communes}, cont: {type: 'geojson', data: D.contour}, zon: {type: 'geojson', data: D.zones}},
+    layers: [{id: 'fond', type: 'background', paint: {'background-color': '#f3efe9'}}, {id: 'plan', type: 'raster', source: 'plan', layout: {visibility: 'none'}, paint: {'raster-opacity': 0.85}}, {id: 'ortho', type: 'raster', source: 'ortho'},
+      ...couchesOcc('g19', 'visible'),
+      {id: 'com-line', type: 'line', source: 'com', paint: {'line-color': '#fff', 'line-width': 0.8}}, {id: 'cont', type: 'line', source: 'cont', paint: {'line-color': '#fff', 'line-width': 2.2}},
+      {id: 'zon-line', type: 'line', source: 'zon', filter: map.getFilter('zon-line'), paint: {'line-color': '#fff', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.6, 15, 1.8]}}]}});
+  mapA.once('style.load', () => { mapA.pret = true; peindreCarte(); });
+  map.on('move', () => { if (S.cmp) suivre(); });
+  map.on('resize', () => { if (S.cmp) { mapA.resize(); suivre(); } });
+}
+function comparer(o) {
+  S.cmp = o;
+  $('#btnCmp').setAttribute('aria-pressed', String(o));
+  $('#btnCmp span').textContent = o ? 'Quitter la comparaison' : 'Comparer 2019 et 2022';
+  ctlTaux(); $('#cmC').hidden = o; $('#glisse').hidden = !o; $('#exemples').hidden = !o;
+  $('#libO').textContent = o ? 'Photographies aériennes 2019 et 2022' : 'Photographies aériennes 2022';
+  if (!carteOk) return;   /* repris quand la carte est prête */
+  if (o) {
+    if (!mapA) creerCarteA();
+    mapA.getContainer().hidden = false; mapA.resize(); suivre(); placerX(50);
+    S.sel = null; info();
+    S.ex = -1; $('#exT').innerHTML = '<b>Faites glisser le curseur</b><br>ou parcourez des exemples avec les flèches';
+  } else if (mapA) mapA.getContainer().hidden = true;
+  maj();
+}
+$('#btnCmp').addEventListener('click', () => { const o = !S.cmp; comparer(o); if (o && cote() && S.sous !== 'evolution') montrer('pres-resultats', 'evolution'); });
+$('#exemples').addEventListener('click', e => { const b = e.target.closest('[data-pas]'); if (b && carteOk) exemple(S.ex < 0 && b.dataset.pas === '-1' ? 0 : +b.dataset.pas); });
+{
+  const g = $('#glisse'), pos = e => { const r = $('#cadre-carte').getBoundingClientRect(); placerX(100 * (e.clientX - r.left) / r.width); };
+  g.addEventListener('pointerdown', e => { g.setPointerCapture(e.pointerId); pos(e); });
+  g.addEventListener('pointermove', e => { if (g.hasPointerCapture(e.pointerId)) pos(e); });
+  g.addEventListener('keydown', e => { const d = {ArrowLeft: -4, ArrowRight: 4}[e.key]; if (d) { e.preventDefault(); placerX(S.x + d); } });
+}
 let ordreC = '';
 function peindreCarte() {
   if (!carteOk) return;
-  const on = c => S.couches.has(c), vis = (id, o) => map.setLayoutProperty(id, 'visibility', o ? 'visible' : 'none');
+  const on = c => !S.cmp && S.couches.has(c), vis = (id, o) => map.setLayoutProperty(id, 'visibility', o ? 'visible' : 'none');
   Object.entries(SURF).forEach(([c, id]) => vis(id, on(c)));
-  vis('chg', on('chg'));
+  vis('chg', on('chg')); vis('cmp', S.cmp); vis('cmp-l', S.cmp);
   const ordre = [...S.couches].filter(c => SURF[c]).join();   /* la dernière couche cochée passe au-dessus */
   if (ordre !== ordreC) { ordreC = ordre; if (ordre) ordre.split(',').forEach(c => map.moveLayer(SURF[c], 'chg')); }
   vis('zon-fill', true); vis('zon-cer', on('scen'));
@@ -604,9 +697,17 @@ function peindreCarte() {
   map.setPaintProperty('com-line', 'line-opacity', photo ? 0.8 : 0.55);
   map.setPaintProperty('zon-line', 'line-color', photo ? '#ffffff' : sombre ? '#f2ede7' : '#111');
   map.setPaintProperty('zon-sel', 'line-color', photo || sombre ? '#ffffff' : '#000');
+  if (mapA?.pret) {
+    for (const l of ['plan', 'ortho']) mapA.setLayoutProperty(l, 'visibility', S.fond === l ? 'visible' : 'none');
+    mapA.setPaintProperty('fond', 'background-color', map.getPaintProperty('fond', 'background-color'));
+    for (const p of ['raster-saturation', 'raster-brightness-min', 'raster-brightness-max']) mapA.setPaintProperty('plan', p, map.getPaintProperty('plan', p));
+    for (const l of ['com-line', 'cont', 'zon-line']) mapA.setPaintProperty(l, 'line-color', map.getPaintProperty(l, 'line-color'));
+    mapA.setFilter('zon-line', fz);
+  }
   legende();
 }
 function legende() {
+  if (S.cmp) { $('#legende').innerHTML = `<section><b>Sols modifiés : occupation en 2019 (à gauche) et en 2022 (à droite)</b>${Object.entries(OCC).map(([l, c]) => `<div><i style="background:${c}"></i>${l}</div>`).join('')}</section>`; return; }
   const sw = (t, lab) => t.map(([, c], i) => `<div><i style="background:${c}"></i>${lab[i]}</div>`).join('');
   const L = {
     stock: () => ['Stock 2022 (tC/ha)', sw(C_STOCK, ['moins de 30', '30 à 46', '46 à 55', '55 à 68', '68 et plus'])],
@@ -618,8 +719,8 @@ function legende() {
   $('#legende').innerHTML = [...S.couches].reverse().map(c => { const [t, h] = L[c](); return `<section><b>${t}</b>${h}</section>`; }).join('');
 }
 function lecture(e) {
-  const on = c => S.couches.has(c), vues = new Set();
-  const fs = map.queryRenderedFeatures(e.point, {layers: ['zon-fill', 'chg', 'car-stock', 'car-evol']});
+  const on = c => !S.cmp && S.couches.has(c), vues = new Set();
+  const fs = map.queryRenderedFeatures(e.point, {layers: ['zon-fill', 'chg', 'cmp', 'car-stock', 'car-evol']});
   const com = map.queryRenderedFeatures(e.point, {layers: ['com-fill']})[0];
   let h = com ? `<b>${esc(com.properties.nom)}</b>` : '';
   if (com && on('dens')) h += `<br>Commune : ${F2.format(+com.properties.tcha)} tC/ha en 2022`;
@@ -628,10 +729,11 @@ function lecture(e) {
     const p = f.properties, id = f.layer.id;
     if (vues.has(id)) continue;   /* une ligne par couche */
     vues.add(id);
-    if (id === 'zon-fill') h += `<br>Zone ${esc(p.lib)} : bilan ${dec(val(ZI.get(p.id)))} tC (${S.taux} % imperméabilisé)`;
+    if (id === 'zon-fill' && S.cmp) h += `<br>Zone ${esc(p.lib)}`;
+    else if (id === 'zon-fill') h += `<br>Zone ${esc(p.lib)} : bilan ${dec(val(ZI.get(p.id)))} tC (${S.taux} % imperméabilisé)`;
     if (id === 'car-stock') h += `<br>Carreau : ${f1(+p.s)} tC/ha en 2022`;
     if (id === 'car-evol') h += `<br>Carreau : ${sg(+p.v)} tC entre 2019 et 2022`;
-    if (id === 'chg') h += `<br>${esc(p.g19)} → ${esc(p.g22)}, ${f1(+p.ha)} ha : ${sg(+p.d)} tC`;
+    if (id === 'chg' || id === 'cmp') h += `<br>${esc(p.g19)} → ${esc(p.g22)}, ${f1(+p.ha)} ha : ${sg(+p.d)} tC`;
   }
   $('#lecture').innerHTML = $('#info').hidden ? h : '';
 }
@@ -964,6 +1066,8 @@ function placerCarte() {
   if (cadre.parentNode !== slot) slot.appendChild(cadre);
   if (map) map.resize(); else creerCarte();
 }
+/* le taux ne concerne que les scénarios */
+function ctlTaux() { $('#ctlTaux').hidden = S.cmp && (S.vue === 'carte' || cote()) || ['stocks', 'evolution', 'cles'].includes(cote() ? S.sous : S.vue); }
 function ouvrirMenuP(o) { $('#sousP').hidden = !o; $('#btnP').setAttribute('aria-expanded', String(o)); }
 function montrer(v, sous, ancre) {
   if (!VUES.includes(v)) v = 'pres-contexte';
@@ -975,12 +1079,13 @@ function montrer(v, sous, ancre) {
   if (pres) $('#btnP').setAttribute('aria-current', 'page'); else $('#btnP').removeAttribute('aria-current');
   $('#pSous').textContent = pres ? ' · ' + PRES_LIB[v] : '';
   $('.filtres').hidden = pres && !cote();
-  $('#ctlTaux').hidden = sec === 'stocks' || sec === 'evolution' || sec === 'cles';   /* le taux ne concerne que les scénarios */
+  ctlTaux();
   ouvrirMenuP(false);
   if (sec) {
     const slot = $(plein ? '#slot-plein' : '#slot-panneau');
     document.querySelectorAll('.sousvue').forEach(s => { if (s.parentNode !== slot) slot.appendChild(s); s.hidden = s.id !== 'r-' + sec; });
   }
+  if (cote() && S.cmp && S.sous !== 'evolution') comparer(false);
   if (cote()) {
     document.querySelectorAll('#sousR button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sous === S.sous)));
     /* le sous-onglet affiche sa couche, sauf si une couche du même sujet est déjà cochée */
@@ -1003,6 +1108,7 @@ document.addEventListener('click', e => {
   const [v, s] = a.dataset.aller.split(':');
   if (a.dataset.com) { S.coms = new Set([a.dataset.com]); majCom(); maj(); }
   montrer(v, s);
+  if (a.dataset.cmp !== undefined) comparer(true);
 });
 $('#taux').addEventListener('input', e => { S.taux = +e.target.value; maj(); });
 $('#pre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.taux = +b.dataset.v; $('#taux').value = S.taux; maj(); });
@@ -1058,47 +1164,41 @@ function presentation() {
     [f0(auc.length), 'zones à urbaniser ouvertes (AUc)'], [`${f1(auc.reduce((a, z) => a + z.surf, 0))} ha`, 'en zones AUc'],
     ['2019 · 2022', 'stocks estimés (OCS GE)'], ['2031', 'scénarios simulés']
   ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
-  // 1. stock
-  $('#m1n').textContent = `${F2.format(sic.stock_2022 / 1e6)} million de tC`;
-  $('#m1t').textContent = 'stockées dans les sols du Sicoval en 2022';
-  $('#m1p').textContent = `Sur 30 cm de profondeur, soit ${F1.format(sic.stock_2022 * 44 / 12 / 1e6)} millions de tCO₂e et ${f1(sic.tc_ha)} tC/ha en moyenne. Le stock a très peu varié depuis 2019 (${f0(sic.stock_2019)} tC).`;
-  // 2. forêts
-  const fo = poste('Forêts'), cu = poste('Cultures');
-  $('#m2n').textContent = `${pc(fo.ha, tot[0])} → ${pc(fo.tc, tot[1])}`;
-  $('#m2t').textContent = `Les forêts : ${pc(fo.ha, tot[0])} du territoire, ${pc(fo.tc, tot[1])} du stock`;
-  $('#m2p').textContent = `Leur sol stocke 83 tC/ha, près de deux fois plus qu'une culture (43 tC/ha). Les cultures restent le premier réservoir par leur surface : ${pc(cu.tc, tot[1])} du stock.`;
-  // 3. ALDO
-  const ec = c => 100 * (c.s22 - c.aldo) / c.aldo, top = [...C].sort((a, b) => ec(b) - ec(a)).slice(0, 2);
-  $('#m3n').textContent = pct(100 * (sic.stock_2022 - sic.aldo) / sic.aldo);
-  $('#m3t').textContent = `d'écart avec ALDO pour le Sicoval, jusqu'à ${pct(ec(top[0]))} dans une commune`;
-  $('#m3p').textContent = `Même méthode et mêmes références, mais une occupation du sol bien plus fine que Corine Land Cover. Les coteaux boisés de ${top[0].nom} et ${top[1].nom} ressortent nettement.`;
-  // 4. évolution observée
-  const ev = e => D.evolution.find(x => x.effet === e) || {ha: 0, dtc: 0};
-  const obs = ['artificialisation', 'evolution_artificiel', 'autre_changement', 'renaturation'].reduce((a, e) => a + ev(e).dtc, 0);
-  $('#m4n').textContent = `${sg(obs)} tC`;
-  $('#m4t').textContent = 'perdues en trois ans par les changements d\'occupation du sol';
-  $('#m4p').textContent = `Entre 2019 et 2022 : ${f1(ARTIF.ha)} ha artificialisés (${sg(ARTIF.dtc)} tC), et une densification des espaces déjà artificialisés qui coûte autant (${sg(ev('evolution_artificiel').dtc)} tC). ${f0(hors)} % de l'artificialisation a eu lieu hors des zones à urbaniser actuelles.`;
-  // 5. scénarios
+  /* repères : émissions du territoire (2015, avis MRAe 2019AO53 sur le PCAET) et empreinte par personne (SDES, 2024) */
+  const EMIS = 335000, EMPREINTE = 8.2, CO2 = 44 / 12;
+  // 1. stock, en années d'émissions
+  $('#m1n').textContent = `${f0(sic.stock_2022 * CO2 / EMIS)} ans`;
+  $('#m1t').textContent = "d'émissions du territoire sont stockés dans ses sols";
+  $('#m1p').textContent = `${F1.format(sic.stock_2022 * CO2 / 1e6)} millions de tCO₂e (${F2.format(sic.stock_2022 / 1e6)} million de tC) sur 30 cm de profondeur, pour environ ${f0(EMIS)} tCO₂e émises par an (chiffre de 2015, avis de l'autorité environnementale sur le PCAET).`;
+  // 2. coût d'un hectare artificialisé
+  const parHa = -ARTIF.dtc * CO2 / ARTIF.ha, hab = parHa / EMPREINTE;
+  $('#m2n').textContent = `${f0(parHa)} tCO₂e`;
+  $('#m2t').textContent = `perdues par hectare artificialisé : l'empreinte annuelle de ${Math.floor(hab)} à ${Math.ceil(hab)} habitants`;
+  $('#m2p').textContent = `Moyenne des ${f1(ARTIF.ha)} ha artificialisés entre 2019 et 2022. C'est une perte potentielle à terme, pas une émission mesurée. Empreinte moyenne en France : ${f1(EMPREINTE)} tCO₂e par personne en 2024 (SDES).`;
+  // 3. seuil d'imperméabilisation
   const [a50, a70, a100] = TAUX3.map(t => scenario(auc, t));
-  $('#m5n').textContent = `${dec(a50.bilan)} · ${dec(a70.bilan)} · ${dec(a100.bilan)} tC`;
-  $('#m5t').textContent = 'en 2031 à 50, 70 ou 100 % imperméabilisé (gain potentiel à 50 %)';
-  $('#m5p').textContent = `Ces zones comptent ${f1(a70.art)} ha non artificialisés, qui stockent ${f0(a70.na)} tC. Au-delà de ${f0(a70.seuil)} % d'imperméabilisation, le bilan devient négatif : ${pct(a70.pct)} du stock à 70 %, ${pct(a100.pct)} à 100 %. Le gain à 50 % est un potentiel : il suppose des espaces verts arborés, sur des sols préservés, et des décennies.`;
-  // 6. bois et concentration
-  const parCom = {};
-  auc.forEach(z => { parCom[z.insee] = (parCom[z.insee] || 0) + val(z, 70); });
-  const [ci, cv] = Object.entries(parCom).sort((a, b) => a[1] - b[1])[0];
-  $('#m6n').textContent = `${f1(a70.bois)} ha de bois`;
-  $('#m6t').textContent = `${f0(100 * a70.bois / a70.art)} % des sols à artificialiser, mais ${f0(-100 * a70.evite / a70.bilan)} % du bilan à 70 %`;
-  $('#m6p').textContent = `Conserver les bois des zones à urbaniser ramènerait la perte de ${f0(-a70.bilan)} à ${f0(-(a70.bilan + a70.evite))} tC : c'est le premier levier, avec la limitation des surfaces imperméabilisées. ${CI.get(ci).nom} concentre à elle seule ${f0(-cv)} tC de perte.`;
-  $('#m6b').dataset.com = ci;
-  $('#m6b').textContent = `Voir les zones de ${CI.get(ci).nom} →`;
+  $('#m3n').textContent = `${f0(a70.seuil)} %`;
+  $('#m3t').textContent = "imperméabilisés : au-delà, les zones à urbaniser perdent du carbone";
+  $('#m3p').textContent = `Moyenne des ${a70.n} zones. Bilan : ${dec(a50.bilan)} tC à 50 %, ${dec(a70.bilan)} à 70 %, ${dec(a100.bilan)} à 100 %. Le gain à 50 % est un potentiel : il suppose des espaces verts à moitié arborés, et des décennies.`;
+  // 4. zones où la perte se concentre
+  const tri = [...auc].sort((a, b) => val(a, 70) - val(b, 70)).slice(0, 2), som = f => tri.reduce((t, z) => t + f(z), 0);
+  const memes = tri[0].insee === tri[1].insee;
+  $('#m4n').textContent = pc(som(z => val(z, 70)), a70.bilan);
+  $('#m4t').textContent = `de la perte du scénario à 70 % vient de deux zones${memes ? ' de ' + tri[0].com : ''}`;
+  $('#m4p').textContent = `Zones ${tri.map(z => z.lib).join(' et ')} : ${dec(som(z => val(z, 70)))} tC sur ${dec(a70.bilan)} tC, pour ${pc(som(z => z.art), a70.art)} des surfaces à artificialiser.`;
+  if (memes) $('#m4b').dataset.com = tri[0].insee;
+  // 5. bois
+  $('#m5n').textContent = `${f0(a70.bois)} ha de bois`;
+  $('#m5t').textContent = `à conserver pour éviter ${f0(-100 * a70.evite / a70.bilan)} % de la perte du scénario à 70 %`;
+  $('#m5p').textContent = `La perte passerait de ${f0(-a70.bilan)} à ${f0(-(a70.bilan + a70.evite))} tC. Ces bois ne couvrent que ${pc(a70.bois, a70.art)} des surfaces à artificialiser.`;
 }
 presentation();
 const h0 = location.hash.slice(1);
-const ANCIENS = {scenarios: ['synthese'], methode: ['pres-methode'], processus: ['pres-methode', null, 'processus'], 'usage-ia': ['pres-methode', null, 'usage-ia'], resultats: ['pres-resultats', 'stocks']};
+const ANCIENS = {comparaison: ['carte'], scenarios: ['synthese'], methode: ['pres-methode'], processus: ['pres-methode', null, 'processus'], 'usage-ia': ['pres-methode', null, 'usage-ia'], resultats: ['pres-resultats', 'stocks']};
 const HASH_SOUS = Object.fromEntries(Object.entries(SOUS_HASH).map(([k, v]) => [v, k]));
 const [v0, s0, a0] = ANCIENS[h0] || (h0.startsWith('resultats-') ? ['pres-resultats', HASH_SOUS[h0.slice(10)]] : [h0]);
 montrer(VUES.includes(v0) ? v0 : 'pres-contexte', s0, a0);
+if (h0 === 'comparaison') comparer(true);
 if (h0.startsWith('zone-') && ZI.has(h0.slice(5))) selZone(h0.slice(5), true);
 maj();
 }
